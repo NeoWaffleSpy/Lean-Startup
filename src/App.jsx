@@ -3,7 +3,8 @@ import { useRoute, go } from './router'
 import { useStore } from './store'
 import { APP_NAME } from './data'
 import Landing from './pages/Landing'
-import { Agenda, Annulation, Carnet, Profil, Integration, Acces, Contrepartie, artisanBadges } from './pages/artisan'
+import { Mark, ROLE_COLORS } from './Logo'
+import { Agenda, Annulation, Carnet, Profil, Integration, Contrepartie, artisanBadges } from './pages/artisan'
 import { Tableau, Demandes, Annuaire, Planification, Alertes, Relais, Ateliers, spipBadges } from './pages/spip'
 import { Compte, Portfolio, Livret, Tablette } from './pages/personne'
 import { BackOffice, Stats, Rapports, plateformeBadges } from './pages/plateforme'
@@ -20,20 +21,19 @@ export const ROLES = {
       item('messagerie', 'Messagerie', Messagerie),
       item('profil', 'Profil', Profil),
       item('integration', 'Intégration', Integration),
-      item('acces', "Démarches d'accès", Acces, artisanBadges.acces),
       item('contrepartie', 'Contrepartie', Contrepartie),
       item('droits', "Droits d'accès", Droits),
     ],
     hidden: [item('annulation', 'Annulation', Annulation)],
   },
   spip: {
-    label: 'SPIP', persona: 'Mme Laurent · CD de Valmont',
+    label: 'Organisation interne', persona: 'Mme Laurent · CD de Valmont',
+    notifications: item('alertes', 'Notifications', Alertes, spipBadges.alertes),
     items: [
       item('tableau', 'Tableau de bord', Tableau),
-      item('planification', 'Planification', Planification),
-      item('alertes', 'Alertes', Alertes, spipBadges.alertes),
+      item('planification', 'Planification des séances', Planification),
       item('messagerie', 'Messagerie', Messagerie),
-      item('demandes', 'Demandes', Demandes, spipBadges.demandes),
+      item('demandes', 'Demandes de mentorat', Demandes, spipBadges.demandes),
       item('annuaire', 'Annuaire', Annuaire),
       item('relais', 'Passage de relais', Relais),
       item('ateliers', 'Ateliers', Ateliers),
@@ -72,14 +72,21 @@ function Count({ fn }) {
   return n > 0 ? <span className="count">{n}</span> : null
 }
 
-function Topbar({ roleKey }) {
+function Topbar({ roleKey, current }) {
   const { reset } = useStore()
   const role = ROLES[roleKey]
+  const notif = role?.notifications
   return (
     <header className={`topbar ${role ? 'in-role' : ''}`}>
-      <a className="brand" href="#/">{APP_NAME}<span className="tag">POC</span></a>
+      <a className="brand" href="#/"><Mark className="brand-mark" mono={ROLE_COLORS[roleKey] || '#9a1449'} />{APP_NAME}<span className="tag">POC</span></a>
       <div className="topbar-right">
         {role && <span className="persona small muted">{role.persona}</span>}
+        {notif && (
+          <a className={`notif-btn ${current === notif.key ? 'active' : ''}`} href={`#/${roleKey}/${notif.key}`} aria-label={notif.label} title={notif.label}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg>
+            <Count fn={notif.badge} />
+          </a>
+        )}
         <select value={roleKey || ''} onChange={(e) => go(`/${e.target.value}`)} aria-label="Changer d'espace">
           <option value="">Accueil</option>
           {Object.entries(ROLES).map(([k, r]) => <option key={k} value={k}>{r.label}</option>)}
@@ -100,7 +107,7 @@ export default function App() {
     return <Landing />
   }
 
-  const entry = [...role.items, ...(role.hidden || [])].find((i) => i.key === page) || role.items[0]
+  const entry = [...role.items, ...(role.hidden || []), ...(role.notifications ? [role.notifications] : [])].find((i) => i.key === page) || role.items[0]
   const current = entry.key === 'annulation' ? 'agenda' : entry.key
   const Comp = entry.component
   const tabs = role.items.slice(0, 4)
@@ -108,7 +115,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Topbar roleKey={roleKey} />
+      <Topbar roleKey={roleKey} current={current} />
       <div className="shell">
         <nav className="sidebar" aria-label="Navigation">
           <span className="small muted nav-title">{role.label}</span>
@@ -125,7 +132,7 @@ export default function App() {
         {tabs.map((i) => (
           <a key={i.key} href={link(i)} className={i.key === current ? 'active' : ''}><span>{i.label}</span><Count fn={i.badge} /></a>
         ))}
-        <button type="button" className={tabs.some((t) => t.key === current) ? '' : 'active'} onClick={() => setDrawer(true)}><span>Plus</span></button>
+        <button type="button" className={role.items.slice(4).some((t) => t.key === current) ? 'active' : ''} onClick={() => setDrawer(true)}><span>Plus</span></button>
       </nav>
       {drawer && (
         <div className="drawer-backdrop" onClick={() => setDrawer(false)}>

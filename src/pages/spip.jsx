@@ -20,12 +20,12 @@ export function Tableau() {
     .filter((p) => !q || `${p.personne} ${p.metier} ${artisanOf(state, p.artisanId)?.nom || ''}`.toLowerCase().includes(q.toLowerCase()))
 
   return (
-    <Page title="Tableau de bord des parcours" subtitle="Qui suit quoi, avec qui, depuis quand, et à quel stade." actions={<a className="btn primary" href="#/spip/demandes/nouvelle">Nouvelle demande</a>}>
+    <Page title="Tableau de bord des parcours" subtitle="Qui suit quoi, avec qui, depuis quand, et à quel stade." actions={<a className="btn primary" href="#/spip/demandes/nouvelle">Nouvelle demande de mentorat</a>}>
       <div className="kpis">
         <Stat label="Parcours actifs" value={actifs.length} />
         <Stat label="Demandes à traiter" value={state.parcours.filter((p) => ['Demande', 'Mise en relation'].includes(p.stade)).length} />
         <Stat label="Séances cette semaine" value={seancesSemaine} />
-        <Stat label="Alertes ouvertes" value={state.alertes.filter((a) => !a.traitee).length} />
+        <Stat label="Notifications non traitées" value={state.alertes.filter((a) => !a.traitee).length} />
       </div>
       <Card>
         <div className="toolbar">
@@ -74,7 +74,7 @@ function NouvelleDemande({ onCreated }) {
   }
   return (
     <form className="card form" onSubmit={submit}>
-      <h2>Nouvelle demande de parcours</h2>
+      <h2>Nouvelle demande de mentorat</h2>
       <Note tone="neutral">Seules les données utiles au parcours sont saisies : nom, prénom, métier souhaité, motivation, date de sortie. Aucune information sur la condamnation.</Note>
       <div className="row gap wrap">
         <Field label="Prénom"><input required value={form.prenom} onChange={(e) => setForm({ ...form, prenom: e.target.value })} /></Field>
@@ -124,7 +124,7 @@ export function Demandes({ params }) {
   })
 
   return (
-    <Page title="Demandes de parcours" subtitle="Profil de la personne, proposition de mise en relation, validation par le SPIP." actions={<a className="btn primary" href="#/spip/demandes/nouvelle">Nouvelle demande</a>}>
+    <Page title="Demandes de mentorat" subtitle="Profil de la personne, proposition de mise en relation, validation par l’organisation interne." actions={<a className="btn primary" href="#/spip/demandes/nouvelle">Nouvelle demande de mentorat</a>}>
       <div className="split">
         <Card title="À traiter" className="split-list">
           <div className="list">
@@ -174,7 +174,7 @@ export function Demandes({ params }) {
               {p.stade === 'Mise en relation' && (
                 <Card title="Mise en relation">
                   <p>Proposée à <strong>{artisanOf(state, p.artisanId)?.nom}</strong> ({artisanOf(state, p.artisanId)?.metier}, {artisanOf(state, p.artisanId)?.ville}).</p>
-                  <Note>L'artisan a accepté le parrainage. Le SPIP valide pour lancer le parcours.</Note>
+                  <Note>L'artisan a accepté le parrainage. L’organisation interne valide pour lancer le parcours.</Note>
                   <div className="row gap wrap">
                     <button className="btn primary" onClick={validate}>Valider le parcours</button>
                     <button className="btn" onClick={cancel}>Choisir un autre artisan</button>
@@ -279,7 +279,7 @@ export function Planification({ params }) {
   }
 
   return (
-    <Page title="Planification des séances" subtitle="Le SPIP contacte l'artisan et fixe les dates avec lui. L'artisan accepte ou indique qu'il n'est pas disponible.">
+    <Page title="Planification des séances" subtitle="L’organisation interne contacte l'artisan et fixe les dates avec lui. L'artisan accepte ou indique qu'il n'est pas disponible.">
       <div className="col2">
         <form className="card form" onSubmit={propose}>
           <h2>Proposer une séance</h2>
@@ -352,7 +352,7 @@ export function Alertes() {
   }
 
   return (
-    <Page title="Alertes" subtitle="Transferts, libérations anticipées, séances manquées, parrains sans nouvelles.">
+    <Page title="Notifications" subtitle="Transferts, libérations anticipées, séances manquées, parrains sans nouvelles.">
       <div className="row between wrap gap">
         <Tabs tabs={[['ouvertes', `Ouvertes (${state.alertes.filter((a) => !a.traitee).length})`], ['traitees', 'Traitées']]} value={tab} onChange={setTab} />
         <label className="inline-field small">

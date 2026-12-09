@@ -5,14 +5,14 @@ export const PERSONNE_PARCOURS = 'p6'
 
 export const ROLE_LABELS = {
   artisan: 'Artisan',
-  spip: 'SPIP',
+  spip: 'Organisation interne',
   personne: 'Personne accompagnée',
   plateforme: 'Équipe plateforme',
 }
 
 export const AUTHORS = {
   artisan: 'Marc Lefèvre',
-  spip: 'Mme Laurent (SPIP)',
+  spip: 'Mme Laurent (Organisation interne)',
   personne: 'Samir',
   plateforme: 'Équipe plateforme',
 }
@@ -92,26 +92,11 @@ const observations = [
 ]
 
 const integration = [
-  { id: 'presentation', titre: 'Présentation du projet', duree: '5 min', done: true, contenu: ['Pourquoi des artisans en détention', 'Le rôle du SPIP et de la plateforme', 'Ce que l’on attend d’un parrain'] },
+  { id: 'presentation', titre: 'Présentation du projet', duree: '5 min', done: true, contenu: ['Pourquoi des artisans en détention', 'Le rôle de l’organisation interne et de la plateforme', 'Ce que l’on attend d’un parrain'] },
   { id: 'securite', titre: 'Règles de sécurité en détention', duree: '15 min', done: true, contenu: ['Contrôles à l’entrée et objets interdits', 'Comptage des outils en début et fin de séance', 'Conduite à tenir en cas d’incident'] },
   { id: 'formation', titre: 'Accompagner ce public', duree: '30 min', done: false, contenu: ['Poser un cadre bienveillant et clair', 'Ne jamais interroger sur les faits ou la condamnation', 'Encourager la progression, gérer les absences'] },
-  { id: 'charte', titre: 'Signature de la charte du parrain', duree: '5 min', done: false, contenu: ['Respecter la confidentialité', 'Prévenir le SPIP de toute absence', 'Ne pas échanger hors de la messagerie de la plateforme', 'Ne rien remettre à la personne sans accord de l’établissement'] },
+  { id: 'charte', titre: 'Signature de la charte du parrain', duree: '5 min', done: false, contenu: ['Respecter la confidentialité', 'Prévenir l’organisation interne de toute absence', 'Ne pas échanger hors de la messagerie de la plateforme', 'Ne rien remettre à la personne sans accord de l’établissement'] },
 ]
-
-const acces = {
-  autorisations: [{ etab: 'CD de Valmont', statut: 'Autorisation délivrée', date: '2026-03-12', valide: '2027-03-12' }],
-  demande: {
-    etab: 'MA de Lorval',
-    etape: 1,
-    documents: [
-      { id: 'd1', nom: "Pièce d'identité", statut: 'reçu' },
-      { id: 'd2', nom: "Photo d'identité", statut: 'reçu' },
-      { id: 'd3', nom: 'Extrait de casier judiciaire (bulletin n°3)', statut: 'à fournir' },
-      { id: 'd4', nom: "Attestation d'assurance responsabilité civile", statut: 'à fournir' },
-    ],
-  },
-}
-export const ACCES_ETAPES = ['Demande déposée', 'Pièces justificatives', 'Enquête administrative', "Décision du chef d'établissement", 'Accueil sécurité sur place']
 
 const heures = [
   { id: 'h1', date: '2026-12-03', duree: 2, libelle: 'Séance Yassine Amrani', statut: 'en attente' },
@@ -198,7 +183,7 @@ const conversations = [
   },
   {
     id: 'c5', titre: 'M. Garnier (France Travail)', participants: ['personne'], messages: [
-      { id: 'm9', role: 'partenaire', auteur: 'M. Garnier (France Travail)', date: '2026-11-21 09:30', texte: "Bonjour Samir, j'ai bien reçu votre dossier transmis par le SPIP. Rendez-vous le 14/12 à 10h à l'agence de Lorval." },
+      { id: 'm9', role: 'partenaire', auteur: 'M. Garnier (France Travail)', date: '2026-11-21 09:30', texte: "Bonjour Samir, j'ai bien reçu votre dossier transmis par l’organisation interne. Rendez-vous le 14/12 à 10h à l'agence de Lorval." },
     ],
   },
   {
@@ -230,7 +215,7 @@ const journal = [
 const litiges = [
   { id: 'l1', sujet: 'Séances annulées à répétition', parties: 'Sophie Marchal / CD de Valmont', ouvert: '2026-12-06', statut: 'Ouvert', detail: "Trois séances annulées en un mois, côté artisan et côté établissement. L'artisan signale des difficultés d'accès le lundi.", resolution: '' },
   { id: 'l2', sujet: 'Heures déclarées contestées', parties: 'Thomas Girard / Équipe plateforme', ouvert: '2026-11-28', statut: 'En cours', detail: '6 h déclarées pour une séance prévue de 2 h.', resolution: '' },
-  { id: 'l3', sujet: 'Retard récurrent en atelier', parties: 'Yanis Haddad / SPIP Valmont', ouvert: '2026-10-15', statut: 'Clôturé', detail: 'Arrivées tardives signalées par le surveillant.', resolution: 'Créneau déplacé à 14h30 en accord avec tous.' },
+  { id: 'l3', sujet: 'Retard récurrent en atelier', parties: 'Yanis Haddad / Organisation interne Valmont', ouvert: '2026-10-15', statut: 'Clôturé', detail: 'Arrivées tardives signalées par le surveillant.', resolution: 'Créneau déplacé à 14h30 en accord avec tous.' },
 ]
 
 const portfolio = [
@@ -253,14 +238,13 @@ const personneAttestations = [
 ]
 
 export const initialState = {
-  artisans, parcours, sessions, observations, integration, acces, heures, attestations,
+  artisans, parcours, sessions, observations, integration, heures, attestations,
   alertes, salles, creneaux, materiel, consignes, conversations, consentements, journal,
   litiges, portfolio, validations, personneAttestations,
   controles: {},
   exports: [{ id: 'e1', date: '2026-12-07 11:02', rapport: 'Bilan financeurs', periode: '2026', format: 'CSV' }],
   inventaire: { date: '2026-12-01 16:05', par: 'Marc Lefèvre' },
   prefs: { rappelSms: true, rappelNotif: true, seuilSemaines: 3 },
-  contrepartieMode: 'defraiement',
   charte: null,
 }
 

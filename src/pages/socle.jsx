@@ -27,7 +27,7 @@ export function Messagerie({ role }) {
   const others = (c) => c.participants.filter((p) => p !== role).map((p) => ROLE_LABELS[p]).join(', ')
 
   return (
-    <Page title="Messagerie" subtitle="Échanges internes entre SPIP, artisans, personnes et équipe, plutôt que des e-mails ou des SMS.">
+    <Page title="Messagerie" subtitle="Échanges internes entre organisation interne, artisans, personnes et équipe, plutôt que des e-mails ou des SMS.">
       <div className={`messenger ${conv ? 'has-conv' : ''}`}>
         <div className="conv-list card">
           {convs.map((c) => {
@@ -174,7 +174,7 @@ export function Journal({ role }) {
         </Card>
       )}
       <Card title={isPersonne ? 'Qui a consulté mon dossier' : 'Journal des accès'} actions={role === 'plateforme' && <button className="btn small" onClick={exportCsv}>Exporter</button>}>
-        {!isPersonne && <Chips options={['Tous', 'SPIP', 'Artisan', 'Équipe plateforme', 'Personne accompagnée', 'Partenaires']} value={filter} onChange={setFilter} />}
+        {!isPersonne && <Chips options={['Tous', 'Organisation interne', 'Artisan', 'Équipe plateforme', 'Personne accompagnée', 'Partenaires']} value={filter} onChange={setFilter} />}
         <Table columns={[
           { label: 'Date', render: (j) => fmtStamp(j.date) },
           { label: 'Qui', render: (j) => <>{j.qui} <span className="small muted">({ROLE_LABELS[j.role] || 'Partenaire'})</span></> },

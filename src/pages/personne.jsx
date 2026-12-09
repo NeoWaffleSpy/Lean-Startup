@@ -147,7 +147,7 @@ export function Livret({ params }) {
   const next = state.sessions.filter((x) => x.parcoursId === pid && x.statut === 'confirmée' && x.date >= TODAY).sort(byDate)[0]
 
   return (
-    <Page title="Livret de progression" subtitle="Version imprimable remise par le SPIP ou le parrain pendant la détention." actions={<button className="btn primary" onClick={() => window.print()}>Imprimer</button>}>
+    <Page title="Livret de progression" subtitle="Version imprimable remise par l’organisation interne ou le parrain pendant la détention." actions={<button className="btn primary" onClick={() => window.print()}>Imprimer</button>}>
       <div className="row gap no-print">
         <Field label="Parcours">
           <select value={pid} onChange={(e) => setPid(e.target.value)}>{options.map((o) => <option key={o.id} value={o.id}>{o.personne} · {o.metier}</option>)}</select>
@@ -195,12 +195,12 @@ export function Livret({ params }) {
           </table>
         </section>
         <section className="livret-foot">
-          <div><h3>Prochaine séance</h3><p>{next ? `${fmtDate(next.date, true)} à ${next.heure}` : 'Date communiquée par le SPIP'}</p></div>
+          <div><h3>Prochaine séance</h3><p>{next ? `${fmtDate(next.date, true)} à ${next.heure}` : 'Date communiquée par l’organisation interne'}</p></div>
           <div><h3>Mes objectifs</h3><p className="lines" /></div>
         </section>
         <section className="signatures">
           <span>Signature du parrain</span>
-          <span>Signature du SPIP</span>
+          <span>Signature de l’organisation interne</span>
           <span>Ma signature</span>
         </section>
       </article>

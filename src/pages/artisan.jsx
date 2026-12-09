@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useStore, uid, log } from '../store'
-import { ARTISAN_ID, TODAY, METIERS, JOURS, CRENEAUX, ATELIER_TYPES, ACCES_ETAPES, competencesFor } from '../data'
+import { ARTISAN_ID, TODAY, METIERS, JOURS, CRENEAUX, ATELIER_TYPES, competencesFor } from '../data'
 import { Page, Card, Badge, Progress, Field, Tabs, Chips, Stat, Note, Table, fmtDate, dayParts, byDate, downloadFile } from '../ui'
 
 const salleLabel = (s, id) => {
@@ -36,15 +36,15 @@ export function Agenda() {
       log(s, 'artisan', ok ? 'Proposition acceptée' : 'Proposition déclinée', `${code} — ${fmtDate(x.date)}`)
       if (!ok) s.alertes.unshift({ id: uid(), type: 'Artisan indisponible', parcoursId: x.parcoursId, date: TODAY, detail: `Marc Lefèvre n'est pas disponible le ${fmtDate(x.date)}. À recontacter pour une autre date.`, traitee: false })
     })
-    notify(ok ? 'Séance confirmée, le SPIP est prévenu' : 'Le SPIP va vous recontacter pour une autre date')
+    notify(ok ? 'Séance confirmée, l’organisation interne est prévenu' : 'L’organisation interne va vous recontacter pour une autre date')
   }
 
   const setPref = (k, v) => update((s) => { s.prefs[k] = v })
 
   return (
-    <Page title="Agenda des séances" subtitle="Les dates sont fixées avec votre conseiller SPIP. Vous acceptez ou indiquez que vous n'êtes pas disponible.">
+    <Page title="Agenda des séances" subtitle="Les dates sont fixées avec votre conseiller de l’organisation interne. Vous acceptez ou indiquez que vous n'êtes pas disponible.">
       {proposals.length > 0 && (
-        <Card title={`Propositions du SPIP (${proposals.length})`} className="highlight">
+        <Card title={`Propositions de l’organisation interne (${proposals.length})`} className="highlight">
           <div className="list">
             {proposals.map((x) => (
               <div className="list-item session" key={x.id}>
@@ -52,7 +52,7 @@ export function Agenda() {
                 <div className="grow">
                   <strong>{x.heure} · {x.duree} h · avec {codeOf(state, x.parcoursId)}</strong>
                   <div className="small muted">{salleLabel(state, x.salleId)}</div>
-                  <div className="small muted">Proposée par Mme Laurent (SPIP)</div>
+                  <div className="small muted">Proposée par Mme Laurent (Organisation interne)</div>
                 </div>
                 <div className="actions-wrap">
                   <button className="btn primary" onClick={() => respond(x.id, true)}>Accepter</button>
@@ -67,7 +67,7 @@ export function Agenda() {
 
       <div className="col2">
         <Card title="Prochaines séances">
-          {upcoming.length === 0 && <p className="empty">Aucune séance confirmée. Le SPIP vous proposera des dates.</p>}
+          {upcoming.length === 0 && <p className="empty">Aucune séance confirmée. L’organisation interne vous proposera des dates.</p>}
           <div className="list">
             {upcoming.map((x) => (
               <div className="list-item session" key={x.id}>
@@ -136,8 +136,8 @@ export function Annulation({ params }) {
       <Page title="Annulation enregistrée">
         <Card>
           <p><strong>La séance du {fmtDate(session.date, true)} est annulée.</strong></p>
-          <p>Le SPIP a été prévenu et informera votre filleul. Votre conseillère vous recontactera pour fixer une nouvelle date avec vous.</p>
-          <div className="row gap"><a className="btn primary" href="#/artisan/agenda">Retour à l'agenda</a><a className="btn" href="#/artisan/messagerie">Écrire au SPIP</a></div>
+          <p>L’organisation interne a été prévenu et informera votre filleul. Votre conseillère vous recontactera pour fixer une nouvelle date avec vous.</p>
+          <div className="row gap"><a className="btn primary" href="#/artisan/agenda">Retour à l'agenda</a><a className="btn" href="#/artisan/messagerie">Écrire à l’organisation interne</a></div>
         </Card>
       </Page>
     )
@@ -156,10 +156,10 @@ export function Annulation({ params }) {
         <Field label="Motif">
           <Chips options={['Je suis indisponible', 'Problème de transport', 'Maladie', 'Autre']} value={motif} onChange={setMotif} />
         </Field>
-        <Field label="Commentaire pour le SPIP (facultatif)">
+        <Field label="Commentaire pour l’organisation interne (facultatif)">
           <textarea rows={3} value={commentaire} onChange={(e) => setCommentaire(e.target.value)} placeholder="Ex. : chantier décalé, je suis disponible la semaine suivante." />
         </Field>
-        <Note>Vous n'avez pas à proposer de nouvelle date : le SPIP vous recontactera.</Note>
+        <Note>Vous n'avez pas à proposer de nouvelle date : l’organisation interne vous recontactera.</Note>
         <div className="row gap">
           <button className="btn danger" type="submit">Confirmer l'annulation</button>
           <a className="btn ghost" href="#/artisan/agenda">Retour</a>
@@ -327,7 +327,7 @@ export function Profil() {
           </Card>
         </div>
         <Card title="Disponibilités indicatives">
-          <p className="small muted">Elles aident le SPIP à vous proposer des dates. Ce n'est pas vous qui fixez les séances.</p>
+          <p className="small muted">Elles aident l’organisation interne à vous proposer des dates. Ce n'est pas vous qui fixez les séances.</p>
           <div className="dispo-grid">
             <span />
             {CRENEAUX.map(([k, l]) => <span key={k} className="small muted">{l}</span>)}
@@ -409,74 +409,6 @@ export function Integration() {
   )
 }
 
-export function Acces() {
-  const { state, update, notify } = useStore()
-  const { autorisations, demande } = state.acces
-  const missing = demande.documents.filter((d) => d.statut === 'à fournir').length
-
-  const send = (id, file) => {
-    if (!file) return
-    update((s) => {
-      const d = s.acces.demande.documents.find((x) => x.id === id)
-      d.statut = 'envoyé'
-      d.fichier = file.name
-      if (s.acces.demande.documents.every((x) => x.statut !== 'à fournir') && s.acces.demande.etape < 2) s.acces.demande.etape = 2
-      log(s, 'artisan', 'Document envoyé', d.nom)
-    })
-    notify('Document envoyé (démo : le fichier reste sur votre appareil)')
-  }
-
-  const advance = () => update((s) => {
-    if (s.acces.demande.etape < ACCES_ETAPES.length) s.acces.demande.etape += 1
-  })
-
-  return (
-    <Page title="Démarches d'accès" subtitle="Autorisations d'entrer dans les établissements pénitentiaires.">
-      <Card title="Autorisations en cours de validité">
-        <Table columns={[
-          { label: 'Établissement', key: 'etab' },
-          { label: 'Statut', render: (r) => <Badge tone="success">{r.statut}</Badge> },
-          { label: 'Délivrée le', render: (r) => fmtDate(r.date) },
-          { label: "Valable jusqu'au", render: (r) => fmtDate(r.valide) },
-        ]} rows={autorisations.map((a) => ({ ...a, id: a.etab }))} />
-      </Card>
-      <div className="col2">
-        <Card title={`Nouvelle demande — ${demande.etab}`} actions={<button className="btn small ghost" onClick={advance}>Simuler l'avancement</button>}>
-          <ol className="stepper">
-            {ACCES_ETAPES.map((e, i) => (
-              <li key={e} className={i < demande.etape ? 'done' : i === demande.etape ? 'current' : ''}>
-                <span className="dot">{i < demande.etape ? '✓' : i + 1}</span>
-                <span>{e}</span>
-              </li>
-            ))}
-          </ol>
-          {demande.etape >= ACCES_ETAPES.length && <Note tone="success">Accès autorisé. Le SPIP peut maintenant vous proposer des séances dans cet établissement.</Note>}
-        </Card>
-        <Card title="Documents à fournir">
-          {missing > 0 ? <Note tone="warning">{missing} document(s) manquant(s)</Note> : <Note tone="success">Dossier complet</Note>}
-          <ul className="doc-list">
-            {demande.documents.map((d) => (
-              <li key={d.id}>
-                <div className="grow">
-                  <span>{d.nom}</span>
-                  {d.fichier && <div className="small muted">{d.fichier}</div>}
-                </div>
-                <Badge>{d.statut}</Badge>
-                {d.statut === 'à fournir' && (
-                  <label className="btn small">
-                    Envoyer
-                    <input type="file" hidden onChange={(e) => send(d.id, e.target.files[0])} />
-                  </label>
-                )}
-              </li>
-            ))}
-          </ul>
-        </Card>
-      </div>
-    </Page>
-  )
-}
-
 export function Contrepartie() {
   const { state, update, notify } = useStore()
   const me = state.artisans.find((a) => a.id === ARTISAN_ID)
@@ -497,7 +429,7 @@ export function Contrepartie() {
   const download = (t) => downloadFile(`${t.titre}.txt`, `${t.titre}\n\nNous attestons que Marc Lefèvre, artisan menuisier, a accompagné bénévolement des personnes placées sous main de justice dans le cadre du programme PRAM.\n\nDocument de démonstration — sans valeur.\nÉmis le ${fmtDate(t.date)}.`)
 
   return (
-    <Page title="Contrepartie" subtitle="Vos heures, votre défraiement ou vos attestations, et votre label.">
+    <Page title="Contrepartie" subtitle="Vos heures, vos attestations et votre label.">
       <div className="kpis">
         <Stat label="Heures validées" value={`${valid} h`} />
         <Stat label="En attente de validation" value={`${pending} h`} />
@@ -522,11 +454,6 @@ export function Contrepartie() {
             <Field label="Libellé"><input value={form.libelle} onChange={(e) => setForm({ ...form, libelle: e.target.value })} placeholder="Ex. : séance avec Julien Moreau" /></Field>
             <button className="btn primary" type="submit">Déclarer</button>
           </form>
-          <Card title="Mode de contrepartie">
-            {[['defraiement', 'Défraiement (barème de la plateforme)'], ['attestation', 'Attestation de bénévolat (sans rémunération)']].map(([k, l]) => (
-              <label className="check" key={k}><input type="radio" name="mode" checked={state.contrepartieMode === k} onChange={() => update((s) => { s.contrepartieMode = k })} /> {l}</label>
-            ))}
-          </Card>
           <Card title="Attestations">
             <ul className="doc-list">
               {state.attestations.map((t) => (
@@ -542,6 +469,5 @@ export function Contrepartie() {
 
 export const artisanBadges = {
   agenda: (s) => s.sessions.filter((x) => x.artisanId === ARTISAN_ID && x.statut === 'proposée').length,
-  acces: (s) => s.acces.demande.documents.filter((d) => d.statut === 'à fournir').length,
 }
 
