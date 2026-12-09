@@ -1,18 +1,149 @@
 import { useState } from 'react'
-import './App.css'
+import { useRoute, go } from './router'
+import { useStore } from './store'
+import { APP_NAME } from './data'
+import Home from './pages/Home'
+import { Agenda, Annulation, Carnet, Profil, Integration, Acces, Contrepartie, artisanBadges } from './pages/artisan'
+import { Tableau, Demandes, Annuaire, Planification, Alertes, Relais, Ateliers, spipBadges } from './pages/spip'
+import { Compte, Portfolio, Livret, Tablette } from './pages/personne'
+import { BackOffice, Stats, Rapports, plateformeBadges } from './pages/plateforme'
+import { Messagerie, Droits, Journal } from './pages/socle'
 
-function App() {
-  const [count, setCount] = useState(0)
+const item = (key, label, component, badge) => ({ key, label, component, badge })
 
+export const ROLES = {
+  artisan: {
+    label: 'Artisan', persona: 'Marc Lefèvre · menuisier',
+    items: [
+      item('agenda', 'Agenda', Agenda, artisanBadges.agenda),
+      item('carnet', 'Carnet', Carnet),
+      item('messagerie', 'Messagerie', Messagerie),
+      item('profil', 'Profil', Profil),
+      item('integration', 'Intégration', Integration),
+      item('acces', "Démarches d'accès", Acces, artisanBadges.acces),
+      item('contrepartie', 'Contrepartie', Contrepartie),
+      item('droits', "Droits d'accès", Droits),
+    ],
+    hidden: [item('annulation', 'Annulation', Annulation)],
+  },
+  spip: {
+    label: 'SPIP', persona: 'Mme Laurent · CD de Valmont',
+    items: [
+      item('tableau', 'Tableau de bord', Tableau),
+      item('planification', 'Planification', Planification),
+      item('alertes', 'Alertes', Alertes, spipBadges.alertes),
+      item('messagerie', 'Messagerie', Messagerie),
+      item('demandes', 'Demandes', Demandes, spipBadges.demandes),
+      item('annuaire', 'Annuaire', Annuaire),
+      item('relais', 'Passage de relais', Relais),
+      item('ateliers', 'Ateliers', Ateliers),
+      item('journal', 'Consentements et journal', Journal),
+      item('droits', "Droits d'accès", Droits),
+    ],
+  },
+  personne: {
+    label: 'Personne accompagnée', persona: 'Samir · parcours couture',
+    items: [
+      item('compte', 'Mon parcours', Compte),
+      item('portfolio', 'Portfolio', Portfolio),
+      item('messagerie', 'Messagerie', Messagerie),
+      item('consentement', 'Consentements', Journal),
+      item('livret', 'Livret (détention)', Livret),
+      item('tablette', 'Tablette (à terme)', Tablette),
+      item('droits', "Droits d'accès", Droits),
+    ],
+  },
+  plateforme: {
+    label: 'Équipe plateforme', persona: 'Back-office',
+    items: [
+      item('backoffice', 'Back-office', BackOffice, plateformeBadges.backoffice),
+      item('stats', 'Statistiques', Stats),
+      item('rapports', 'Rapports', Rapports),
+      item('messagerie', 'Messagerie', Messagerie),
+      item('journal', 'Journal des accès', Journal),
+      item('droits', "Droits d'accès", Droits),
+    ],
+  },
+}
+
+function Count({ fn }) {
+  const { state } = useStore()
+  const n = fn ? fn(state) : 0
+  return n > 0 ? <span className="count">{n}</span> : null
+}
+
+function Topbar({ roleKey }) {
+  const { reset } = useStore()
+  const role = ROLES[roleKey]
   return (
-    <main className="app">
-      <h1>Lean Startup</h1>
-      <p>Edit <code>src/App.jsx</code> and save to see changes.</p>
-      <button onClick={() => setCount((c) => c + 1)}>
-        Count is {count}
-      </button>
-    </main>
+    <header className={`topbar ${role ? 'in-role' : ''}`}>
+      <a className="brand" href="#/">{APP_NAME}<span className="tag">POC</span></a>
+      <div className="topbar-right">
+        {role && <span className="persona small muted">{role.persona}</span>}
+        <select value={roleKey || ''} onChange={(e) => go(`/${e.target.value}`)} aria-label="Changer d'espace">
+          <option value="">Accueil</option>
+          {Object.entries(ROLES).map(([k, r]) => <option key={k} value={k}>{r.label}</option>)}
+        </select>
+        <button className="btn small ghost reset-btn" onClick={() => { if (window.confirm('Remettre la démo à zéro ?')) reset() }}>Réinitialiser</button>
+      </div>
+    </header>
   )
 }
 
-export default App
+export default function App() {
+  const [roleKey, page, ...params] = useRoute()
+  const [drawer, setDrawer] = useState(false)
+  const { reset } = useStore()
+  const role = ROLES[roleKey]
+
+  if (!role) {
+    return (
+      <div className="app">
+        <Topbar />
+        <main className="main home-main"><Home /></main>
+      </div>
+    )
+  }
+
+  const entry = [...role.items, ...(role.hidden || [])].find((i) => i.key === page) || role.items[0]
+  const current = entry.key === 'annulation' ? 'agenda' : entry.key
+  const Comp = entry.component
+  const tabs = role.items.slice(0, 4)
+  const link = (i) => `#/${roleKey}/${i.key}`
+
+  return (
+    <div className="app">
+      <Topbar roleKey={roleKey} />
+      <div className="shell">
+        <nav className="sidebar" aria-label="Navigation">
+          <span className="small muted nav-title">{role.label}</span>
+          {role.items.map((i) => (
+            <a key={i.key} href={link(i)} className={i.key === current ? 'active' : ''}>{i.label}<Count fn={i.badge} /></a>
+          ))}
+          <p className="small muted sidebar-note">Démonstrateur : données fictives enregistrées dans votre navigateur.</p>
+        </nav>
+        <main className="main">
+          <Comp key={`${roleKey}/${entry.key}/${params.join('/')}`} role={roleKey} params={params} />
+        </main>
+      </div>
+      <nav className="tabbar" aria-label="Navigation mobile">
+        {tabs.map((i) => (
+          <a key={i.key} href={link(i)} className={i.key === current ? 'active' : ''}><span>{i.label}</span><Count fn={i.badge} /></a>
+        ))}
+        <button type="button" className={tabs.some((t) => t.key === current) ? '' : 'active'} onClick={() => setDrawer(true)}><span>Plus</span></button>
+      </nav>
+      {drawer && (
+        <div className="drawer-backdrop" onClick={() => setDrawer(false)}>
+          <nav className="drawer" onClick={(e) => e.stopPropagation()} aria-label="Toutes les rubriques">
+            <div className="row between"><strong>{role.label}</strong><button className="btn small ghost" onClick={() => setDrawer(false)}>Fermer</button></div>
+            {role.items.map((i) => (
+              <a key={i.key} href={link(i)} className={i.key === current ? 'active' : ''} onClick={() => setDrawer(false)}>{i.label}<Count fn={i.badge} /></a>
+            ))}
+            <a href="#/" onClick={() => setDrawer(false)}>← Accueil</a>
+            <button type="button" className="btn small ghost drawer-reset" onClick={() => { if (window.confirm('Remettre la démo à zéro ?')) { reset(); setDrawer(false) } }}>Réinitialiser la démo</button>
+          </nav>
+        </div>
+      )}
+    </div>
+  )
+}
