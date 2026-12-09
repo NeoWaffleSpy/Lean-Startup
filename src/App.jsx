@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useRoute, go } from './router'
 import { useStore } from './store'
 import { APP_NAME } from './data'
-import Home from './pages/Home'
+import Landing from './pages/Landing'
 import { Agenda, Annulation, Carnet, Profil, Integration, Acces, Contrepartie, artisanBadges } from './pages/artisan'
 import { Tableau, Demandes, Annuaire, Planification, Alertes, Relais, Ateliers, spipBadges } from './pages/spip'
 import { Compte, Portfolio, Livret, Tablette } from './pages/personne'
@@ -97,12 +97,7 @@ export default function App() {
   const role = ROLES[roleKey]
 
   if (!role) {
-    return (
-      <div className="app">
-        <Topbar />
-        <main className="main home-main"><Home /></main>
-      </div>
-    )
+    return <Landing />
   }
 
   const entry = [...role.items, ...(role.hidden || [])].find((i) => i.key === page) || role.items[0]

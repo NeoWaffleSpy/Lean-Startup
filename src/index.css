@@ -137,7 +137,6 @@ select { width: auto; max-width: 100%; }
 .count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--danger); color: #fff; font-size: 0.72rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
 
 .main { padding: 28px 32px 56px; min-width: 0; }
-.home-main { max-width: 1120px; margin: 0 auto; }
 .page { display: flex; flex-direction: column; gap: 18px; max-width: 1180px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
 .page-head p { margin-top: 4px; max-width: 70ch; }
@@ -321,18 +320,6 @@ select { width: auto; max-width: 100%; }
 .tablet-screen { background: var(--bg); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-height: 480px; }
 .tablet-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-.home { display: flex; flex-direction: column; gap: 48px; }
-.hero { display: flex; flex-direction: column; gap: 18px; padding: 40px 0 8px; max-width: 760px; }
-.hero h1 { font-size: 2.3rem; letter-spacing: -0.01em; }
-.lead { font-size: 1.12rem; color: #44443e; }
-.home h2 { font-size: 1.3rem; margin-bottom: 16px; }
-.space-card { text-decoration: none; color: var(--text); gap: 8px; }
-a.space-card:hover { border-color: var(--accent); }
-.space-card ul { font-size: 0.88rem; color: #44443e; display: flex; flex-direction: column; gap: 3px; }
-.space-card .link { margin-top: auto; color: var(--accent); font-weight: 600; }
-.how { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-.how .step-num { background: var(--accent); color: #fff; }
-.home-foot { border-top: 1px solid var(--border); padding-top: 20px; }
 
 .tabbar { display: none; }
 .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 60; display: flex; justify-content: flex-end; }
@@ -358,11 +345,8 @@ a.space-card:hover { border-color: var(--accent); }
   .shell { grid-template-columns: minmax(0, 1fr); }
   .sidebar { display: none; }
   .main { padding: 18px 14px 100px; }
-  .home-main { padding-bottom: 40px; }
   .col2, .col2.even { grid-template-columns: minmax(0, 1fr); }
   .card { padding: 14px; }
-  .hero { padding-top: 16px; }
-  .hero h1 { font-size: 1.7rem; }
   .dl { grid-template-columns: 1fr; gap: 2px; }
   .dl dd { margin-bottom: 8px; }
   .stepper:not(.vertical) { flex-direction: column; }
