@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  
+  <g fill="#9a1449" transform="translate(16.854658385093188 15.360000000000014) scale(1.4946583850931676)">
+    <rect x="140" y="0" width="40" height="110"/>
+    <path d="M228 0H320V92H280V40H228Z"/>
+    <rect x="210" y="141" width="110" height="40"/>
+    <rect x="-55" y="-20" width="110" height="40" transform="translate(234 235) rotate(45)"/>
+    <rect x="140" y="212" width="40" height="110"/>
+    <rect x="-55" y="-20" width="110" height="40" transform="translate(86 235) rotate(-45)"/>
+    <rect x="0" y="141" width="110" height="40"/>
+    <rect x="-55" y="-20" width="110" height="40" transform="translate(86 87) rotate(45)"/>
+  </g>
+</svg>
