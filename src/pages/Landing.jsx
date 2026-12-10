@@ -34,7 +34,7 @@ function useScrollProgress(ref, { pin = false, steps = 0 } = {}) {
   return step
 }
 
-const BRAKE_MS = 250
+const BRAKE_MS = 0
 const INPUT_WINDOW_MS = 250
 
 function useScrollBrakes(rootRef) {
@@ -158,7 +158,7 @@ const ACTORS = [
   ['artisan', 'Les artisans', 'Menuisiers, couturières, boulangers… Ils transmettent leur métier, à leur rythme, entre deux chantiers.', 'Espace artisan'],
   ['spip', 'L’organisation interne', 'Conseillers et établissements construisent les parcours, fixent les séances et préparent la sortie.', 'Espace organisation'],
   ['personne', 'Les personnes accompagnées', 'Elles apprennent un métier, gardent la trace de leurs progrès et repartent avec un portfolio.', 'Espace personne'],
-  ['plateforme', `L’équipe ${APP_NAME}`, 'Elle valide les artisans, veille à la qualité et mesure l’impact pour convaincre financeurs et établissements.', 'Back-office'],
+  //['plateforme', `L’équipe ${APP_NAME}`, 'Elle valide les artisans, veille à la qualité et mesure l’impact pour convaincre financeurs et établissements.', 'Back-office'],
 ]
 
 const PROMISES = [
