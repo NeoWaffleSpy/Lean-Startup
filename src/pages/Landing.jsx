@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './landing.css'
 import { APP_NAME } from '../data'
 import { Logo, Mark, COLORS } from '../Logo'
+import { InstallApp } from '../pwa.jsx'
 import humains from '../assets/humains.png'
 import manifeste from '../assets/manifeste.jpg'
 import artisans from '../assets/artisans.jpg'
@@ -393,6 +394,7 @@ export default function Landing() {
         <nav className="l-footer-links" aria-label="Liens légaux">
           <a href="#/mentions-legales">Mentions légales</a>
           <a href="#/contact">Contact</a>
+          <InstallApp />
         </nav>
       </footer>
     </div>

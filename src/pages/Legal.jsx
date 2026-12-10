@@ -2,15 +2,16 @@ import { useState } from 'react'
 import './landing.css'
 import { APP_NAME } from '../data'
 import { Mark } from '../Logo'
+import { isStandalone } from '../pwa.jsx'
 
 function Shell({ title, children }) {
   return (
     <div className="landing l-login-page">
       <main className="l-login l-legal">
-        <a className="l-legal-mark" href="#/" aria-label="Retour à l’accueil"><Mark /></a>
+        <a className="l-legal-mark" href="#/" aria-label="Retour"><Mark /></a>
         <h1 className="l-login-title">{title}</h1>
         {children}
-        <a className="l-login-back" href="#/">← Retour à l’accueil</a>
+        <a className="l-login-back" href="#/">{isStandalone() ? '← Retour à la connexion' : '← Retour à l’accueil'}</a>
       </main>
     </div>
   )

@@ -346,3 +346,7 @@
 .l-form-submit { align-self: flex-start; font: inherit; font-weight: 700; padding: 12px 28px; border: 0; border-radius: 999px; background: var(--orange); color: #fff; cursor: pointer; }
 .l-legal-mark { display: block; width: 52px; margin-bottom: 8px; }
 .l-legal-mark svg { display: block; width: 100%; height: auto; }
+.l-install { font: inherit; font-weight: 700; padding: 10px 20px; border: 1.5px solid var(--orange); border-radius: 999px; background: none; color: var(--orange); cursor: pointer; align-self: flex-start; }
+.l-install-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.l-install-help { font-size: 14px; line-height: 1.5; }
+.l-footer-links { align-items: center; flex-wrap: wrap; }

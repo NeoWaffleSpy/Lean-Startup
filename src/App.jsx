@@ -5,6 +5,7 @@ import { APP_NAME } from './data'
 import Landing from './pages/Landing'
 import Connexion from './pages/Connexion'
 import { MentionsLegales, Contact } from './pages/Legal'
+import { isStandalone } from './pwa.jsx'
 import { Mark, ROLE_COLORS } from './Logo'
 import { Agenda, Annulation, Carnet, Profil, Heures, artisanBadges } from './pages/artisan'
 import { Tableau, Demandes, Annuaire, Planification, Alertes, Relais, Ateliers, spipBadges } from './pages/spip'
@@ -107,7 +108,7 @@ export default function App() {
   if (roleKey === 'contact') return <Contact />
 
   if (!role) {
-    return <Landing />
+    return isStandalone() ? <Connexion /> : <Landing />
   }
 
   const entry = [...role.items, ...(role.hidden || []), ...(role.notifications ? [role.notifications] : [])].find((i) => i.key === page) || role.items[0]
