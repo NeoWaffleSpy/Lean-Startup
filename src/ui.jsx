@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ATELIER_TYPES, CRENEAUX, JOURS } from './data'
 
 const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
@@ -47,7 +48,6 @@ export function Page({ title, subtitle, actions, children }) {
       <header className="page-head">
         <div>
           <h1>{title}</h1>
-          {subtitle && <p className="muted">{subtitle}</p>}
         </div>
         {actions && <div className="page-actions">{actions}</div>}
       </header>
@@ -82,7 +82,24 @@ export function Progress({ value, label }) {
   )
 }
 
-export function Table({ columns, rows, empty = 'Aucun élément' }) {
+export function ShowMore({ items, initial = 2, children }) {
+  const [all, setAll] = useState(false)
+  const extra = items.length - initial
+  return (
+    <>
+      {children(all ? items : items.slice(0, initial))}
+      {extra > 0 && (
+        <button type="button" className="btn small ghost show-more" aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? 'Afficher moins' : `Afficher plus (${extra})`}
+        </button>
+      )}
+    </>
+  )
+}
+
+export function Table({ columns, rows, empty = 'Aucun élément', collapsible = false, keep = [] }) {
+  const [open, setOpen] = useState(() => new Set())
+  const toggle = (id) => setOpen((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
   if (!rows.length) return <p className="empty">{empty}</p>
   return (
     <div className="table-wrap">
@@ -92,9 +109,16 @@ export function Table({ columns, rows, empty = 'Aucun élément' }) {
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.id}>
-              {columns.map((c) => (
-                <td key={c.label} data-label={c.label}>{c.render ? c.render(r) : r[c.key]}</td>
+            <tr key={r.id} className={collapsible ? `collapsible ${open.has(r.id) ? 'open' : ''}` : undefined}>
+              {columns.map((c, i) => (
+                <td key={c.label} data-label={c.label} className={keep.includes(c.label) ? 'keep' : undefined}>
+                  {c.render ? c.render(r) : r[c.key]}
+                  {collapsible && i === 0 && (
+                    <button type="button" className="row-toggle" aria-expanded={open.has(r.id)} aria-label={open.has(r.id) ? 'Replier' : 'Déplier'} onClick={() => toggle(r.id)}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                    </button>
+                  )}
+                </td>
               ))}
             </tr>
           ))}

@@ -91,7 +91,15 @@ const NEVER = {
 
 export function Droits({ role }) {
   return (
-    <Page title="Droits d'accès" subtitle="Chacun ne voit que ce qui le concerne.">
+    <Page title="Droits d'accès">
+      <DroitsContent role={role} />
+    </Page>
+  )
+}
+
+export function DroitsContent({ role }) {
+  return (
+    <>
       <Card title="Qui voit quoi">
         <div className="table-wrap">
           <table className="table matrix">
@@ -122,7 +130,7 @@ export function Droits({ role }) {
           <Note tone="neutral">Démonstrateur : données fictives, enregistrées uniquement dans votre navigateur.</Note>
         </Card>
       </div>
-    </Page>
+    </>
   )
 }
 

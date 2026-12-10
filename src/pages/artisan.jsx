@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useStore, uid, log } from '../store'
 import { ARTISAN_ID, TODAY, METIERS, JOURS, CRENEAUX, ATELIER_TYPES, competencesFor } from '../data'
-import { Page, Card, Badge, Progress, Field, Tabs, Chips, Stat, Note, Table, fmtDate, dayParts, byDate, downloadFile } from '../ui'
+import { Page, Card, Badge, Progress, Field, Tabs, Chips, Stat, Note, Table, ShowMore, fmtDate, dayParts, byDate, downloadFile } from '../ui'
+import { DroitsContent } from './socle'
 
 const salleLabel = (s, id) => {
   const salle = s.salles.find((x) => x.id === id)
@@ -39,7 +40,6 @@ export function Agenda() {
     notify(ok ? 'Séance confirmée, l’organisation interne est prévenu' : 'L’organisation interne va vous recontacter pour une autre date')
   }
 
-  const setPref = (k, v) => update((s) => { s.prefs[k] = v })
 
   return (
     <Page title="Agenda des séances" subtitle="Les dates sont fixées avec votre conseiller de l’organisation interne. Vous acceptez ou indiquez que vous n'êtes pas disponible.">
@@ -65,8 +65,7 @@ export function Agenda() {
         </Card>
       )}
 
-      <div className="col2">
-        <Card title="Prochaines séances">
+      <Card title="Prochaines séances">
           {upcoming.length === 0 && <p className="empty">Aucune séance confirmée. L’organisation interne vous proposera des dates.</p>}
           <div className="list">
             {upcoming.map((x) => (
@@ -81,18 +80,12 @@ export function Agenda() {
               </div>
             ))}
           </div>
-        </Card>
-
-        <Card title="Rappels">
-          <label className="check"><input type="checkbox" checked={state.prefs.rappelSms} onChange={(e) => setPref('rappelSms', e.target.checked)} /> SMS la veille de la séance</label>
-          <label className="check"><input type="checkbox" checked={state.prefs.rappelNotif} onChange={(e) => setPref('rappelNotif', e.target.checked)} /> Notification 2 h avant</label>
-          <Note>Pensez à votre pièce d'identité : elle est demandée à chaque entrée en établissement.</Note>
-        </Card>
-      </div>
+      </Card>
 
       <Card title="Historique">
+        <ShowMore items={history}>{(shown) => (
         <div className="list">
-          {history.map((x) => (
+          {shown.map((x) => (
             <div className="list-item" key={x.id}>
               <div className="grow">
                 <strong>{fmtDate(x.date, true)} · avec {codeOf(state, x.parcoursId)}</strong>
@@ -103,6 +96,7 @@ export function Agenda() {
             </div>
           ))}
         </div>
+        )}</ShowMore>
       </Card>
     </Page>
   )
@@ -178,6 +172,7 @@ export function compStatus(observations, comp) {
 
 export function Carnet({ params }) {
   const { state, update, notify } = useStore()
+  const setPref = (k, v) => update((s) => { s.prefs[k] = v })
   const filleuls = state.parcours.filter((p) => p.artisanId === ARTISAN_ID && p.stade === 'En cours')
   const [pid, setPid] = useState(params[0] && filleuls.some((p) => p.id === params[0]) ? params[0] : filleuls[0]?.id)
   const p = filleuls.find((x) => x.id === pid)
@@ -252,8 +247,9 @@ export function Carnet({ params }) {
       </div>
 
       <Card title="Observations">
+        <ShowMore items={obs}>{(shown) => (
         <div className="timeline">
-          {obs.map((o) => (
+          {shown.map((o) => (
             <div className="timeline-item" key={o.id}>
               <span className="small muted">{fmtDate(o.date, true)}</span>
               <div className="chips static">{o.competences.map((c) => <span key={c} className="chip on">{c}</span>)}</div>
@@ -263,6 +259,7 @@ export function Carnet({ params }) {
           ))}
           {obs.length === 0 && <p className="empty">Aucune observation pour le moment.</p>}
         </div>
+        )}</ShowMore>
       </Card>
     </Page>
   )
@@ -345,73 +342,20 @@ export function Profil() {
         </Card>
         <div className="sticky-actions"><button className="btn primary" type="submit">Enregistrer le profil</button></div>
       </form>
-    </Page>
-  )
-}
-
-export function Integration() {
-  const { state, update, notify } = useStore()
-  const steps = state.integration
-  const done = steps.filter((s) => s.done).length
-  const [open, setOpen] = useState(steps.find((s) => !s.done)?.id)
-  const [accept, setAccept] = useState(false)
-  const [signature, setSignature] = useState('')
-
-  const complete = (id) => {
-    update((s) => {
-      s.integration.find((x) => x.id === id).done = true
-      if (id === 'charte') s.charte = { nom: signature, date: TODAY }
-      log(s, 'artisan', 'Étape d’intégration terminée', s.integration.find((x) => x.id === id).titre)
-    })
-    const next = steps.find((s) => !s.done && s.id !== id)
-    setOpen(next?.id)
-    notify(id === 'charte' ? 'Charte signée' : 'Étape terminée')
-  }
-
-  return (
-    <Page title="Parcours d'intégration" subtitle="À suivre avant votre première séance en autonomie.">
-      <Card>
-        <Progress value={done / steps.length} label={`${done} / ${steps.length} étapes`} />
+      <h2 className="section-title">Paramètres</h2>
+      <Card title="Rappels">
+        <label className="check"><input type="checkbox" checked={state.prefs.rappelSms} onChange={(e) => setPref('rappelSms', e.target.checked)} /> SMS la veille de la séance</label>
+        <label className="check"><input type="checkbox" checked={state.prefs.rappelNotif} onChange={(e) => setPref('rappelNotif', e.target.checked)} /> Notification 2 h avant</label>
+        <Note>Pensez à votre pièce d'identité : elle est demandée à chaque entrée en établissement.</Note>
       </Card>
-      <div className="list">
-        {steps.map((step, i) => {
-          const locked = i > 0 && !steps[i - 1].done && !step.done
-          const isOpen = open === step.id
-          return (
-            <section className={`card step ${step.done ? 'done' : ''}`} key={step.id}>
-              <button type="button" className="step-head" onClick={() => !locked && setOpen(isOpen ? null : step.id)} disabled={locked} aria-expanded={isOpen}>
-                <span className="step-num">{step.done ? '✓' : i + 1}</span>
-                <span className="grow">
-                  <strong>{step.titre}</strong>
-                  <span className="small muted"> · {step.duree}</span>
-                </span>
-                <Badge tone={step.done ? 'success' : locked ? 'neutral' : 'warning'}>{step.done ? 'Terminé' : locked ? 'Verrouillé' : 'À faire'}</Badge>
-              </button>
-              {isOpen && (
-                <div className="step-body">
-                  <ul>{step.contenu.map((c) => <li key={c}>{c}</li>)}</ul>
-                  {step.id === 'charte' && !step.done && (
-                    <div className="form">
-                      <label className="check"><input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} /> J'ai lu la charte et je m'engage à la respecter</label>
-                      <Field label="Signature (nom complet)"><input value={signature} onChange={(e) => setSignature(e.target.value)} placeholder="Marc Lefèvre" /></Field>
-                      <button className="btn primary" disabled={!accept || signature.trim().length < 3} onClick={() => complete('charte')}>Signer la charte</button>
-                    </div>
-                  )}
-                  {step.id === 'charte' && step.done && state.charte && <p className="small muted">Signée par {state.charte.nom} le {fmtDate(state.charte.date)}.</p>}
-                  {step.id !== 'charte' && !step.done && <button className="btn primary" onClick={() => complete(step.id)}>Marquer comme terminé</button>}
-                </div>
-              )}
-            </section>
-          )
-        })}
-      </div>
+      <h2 className="section-title">Droits d'accès</h2>
+      <DroitsContent role="artisan" />
     </Page>
   )
 }
 
-export function Contrepartie() {
+export function Heures() {
   const { state, update, notify } = useStore()
-  const me = state.artisans.find((a) => a.id === ARTISAN_ID)
   const valid = state.heures.filter((h) => h.statut === 'validée').reduce((n, h) => n + h.duree, 0)
   const pending = state.heures.filter((h) => h.statut === 'en attente').reduce((n, h) => n + h.duree, 0)
   const [form, setForm] = useState({ date: TODAY, duree: 2, libelle: '' })
@@ -426,17 +370,14 @@ export function Contrepartie() {
     notify('Heures déclarées, en attente de validation')
   }
 
-  const download = (t) => downloadFile(`${t.titre}.txt`, `${t.titre}\n\nNous attestons que Marc Lefèvre, artisan menuisier, a accompagné bénévolement des personnes placées sous main de justice dans le cadre du programme PRAM.\n\nDocument de démonstration — sans valeur.\nÉmis le ${fmtDate(t.date)}.`)
+  const download = (t) => downloadFile(`${t.titre}.txt`, `${t.titre}\n\nNous attestons que Marc Lefèvre, artisan menuisier, est intervenu comme artisan mentor auprès de personnes placées sous main de justice dans le cadre du programme PRAM.\n\nDocument de démonstration — sans valeur.\nÉmis le ${fmtDate(t.date)}.`)
 
   return (
-    <Page title="Contrepartie" subtitle="Vos heures, vos attestations et votre label.">
+    <Page title="Mes heures et attestations">
       <div className="kpis">
         <Stat label="Heures validées" value={`${valid} h`} />
         <Stat label="En attente de validation" value={`${pending} h`} />
       </div>
-      <Card title="Label « Artisan engagé »">
-        <p>Attribué le {fmtDate(me.depuis)}, à la validation de votre profil par la plateforme. Vous pouvez le mentionner sur vos devis et votre site.</p>
-      </Card>
       <div className="col2">
         <Card title="Heures déclarées">
           <Table columns={[

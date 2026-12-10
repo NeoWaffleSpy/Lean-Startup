@@ -46,11 +46,10 @@ export function Tableau() {
                 {p.stade === 'En cours' && <a className="btn small" href={`#/spip/planification/${p.id}`}>Planifier</a>}
                 {['Demande', 'Mise en relation'].includes(p.stade) && <a className="btn small" href={`#/spip/demandes/${p.id}`}>Traiter</a>}
                 {['Sortie prochaine', 'Relais'].includes(p.stade) && <a className="btn small" href={`#/spip/relais/${p.id}`}>Relais</a>}
-                {p.artisanId && <a className="btn small ghost" href={`#/personne/livret/${p.id}`}>Livret</a>}
               </div>
             ),
           },
-        ]} rows={rows} empty="Aucun parcours ne correspond." />
+        ]} rows={rows} collapsible keep={['Stade']} empty="Aucun parcours ne correspond." />
       </Card>
     </Page>
   )

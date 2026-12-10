@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useStore, uid } from '../store'
 import { PERSONNE_PARCOURS, TODAY, competencesFor } from '../data'
-import { Page, Card, Badge, Progress, Field, Chips, Note, Placeholder, fmtDate, byDate, downloadFile } from '../ui'
-import { compStatus } from './artisan'
+import { Page, Card, Badge, Progress, Field, Chips, Note, Placeholder, fmtDate, downloadFile } from '../ui'
+import { DroitsContent } from './socle'
 
 const usePersonne = () => {
   const { state } = useStore()
@@ -136,115 +136,47 @@ export function Portfolio() {
   )
 }
 
-export function Livret({ params }) {
-  const { state } = useStore()
-  const options = state.parcours.filter((p) => p.artisanId && p.stade !== 'Mise en relation')
-  const [pid, setPid] = useState(params[0] && options.some((p) => p.id === params[0]) ? params[0] : 'p1')
-  const p = state.parcours.find((x) => x.id === pid)
-  const parrain = state.artisans.find((a) => a.id === p.artisanId)
-  const obs = state.observations.filter((o) => o.parcoursId === pid).sort(byDate)
-  const comps = competencesFor(p.metier)
-  const next = state.sessions.filter((x) => x.parcoursId === pid && x.statut === 'confirmée' && x.date >= TODAY).sort(byDate)[0]
+export function ProfilPersonne() {
+  const { state, update, notify } = useStore()
+  const p = state.parcours.find((x) => x.id === PERSONNE_PARCOURS)
+  const saved = state.prefs.personne || { telephone: '', email: '', adresse: '', sms: true, email_notif: false, falc: false }
+  const [form, setForm] = useState({ telephone: saved.telephone, email: saved.email, adresse: saved.adresse })
+  const setPref = (k, v) => update((s) => { s.prefs.personne = { ...saved, [k]: v } })
+  const save = (e) => {
+    e.preventDefault()
+    update((s) => { s.prefs.personne = { ...saved, ...form } })
+    notify('Coordonnées enregistrées')
+  }
 
   return (
-    <Page title="Livret de progression" subtitle="Version imprimable remise par l’organisation interne ou le parrain pendant la détention." actions={<button className="btn primary" onClick={() => window.print()}>Imprimer</button>}>
-      <div className="row gap no-print">
-        <Field label="Parcours">
-          <select value={pid} onChange={(e) => setPid(e.target.value)}>{options.map((o) => <option key={o.id} value={o.id}>{o.personne} · {o.metier}</option>)}</select>
-        </Field>
+    <Page title="Mon profil">
+      <div className="col2 even">
+        <Card title="Mes informations">
+          <dl className="facts">
+            <dt>Nom</dt><dd>{p.personne}</dd>
+            <dt>Métier</dt><dd>{p.metier}</dd>
+            <dt>Établissement</dt><dd>{p.etab}</dd>
+            <dt>Début du parcours</dt><dd>{fmtDate(p.depuis)}</dd>
+            <dt>Sortie</dt><dd>{fmtDate(p.sortie)}</dd>
+          </dl>
+          <p className="small muted">Pour corriger ces informations, demandez à votre conseiller.</p>
+        </Card>
+        <form className="card form" onSubmit={save}>
+          <h2>Mes coordonnées</h2>
+          <Field label="Téléphone"><input type="tel" value={form.telephone} onChange={(e) => setForm({ ...form, telephone: e.target.value })} placeholder="06 12 34 56 78" /></Field>
+          <Field label="E-mail"><input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="prenom.nom@exemple.fr" /></Field>
+          <Field label="Adresse après la sortie"><input value={form.adresse} onChange={(e) => setForm({ ...form, adresse: e.target.value })} /></Field>
+          <button className="btn primary" type="submit">Enregistrer</button>
+        </form>
       </div>
-      <article className="livret">
-        <header className="livret-head">
-          <div>
-            <h2>Mon livret de progression</h2>
-            <p>{p.metier} · accompagné par {parrain?.nom}, artisan</p>
-          </div>
-          <div className="livret-id">
-            <span><strong>{p.personne}</strong></span>
-            <span>{p.etab}</span>
-          </div>
-        </header>
-        <section>
-          <h3>Mes compétences</h3>
-          <table className="livret-table">
-            <thead><tr><th>Compétence</th><th>Non abordée</th><th>En cours</th><th>Acquise</th></tr></thead>
-            <tbody>
-              {comps.map((c) => {
-                const st = compStatus(obs, c)
-                return (
-                  <tr key={c}>
-                    <td>{c}</td>
-                    <td className="box">{st === 'Non abordée' ? '✕' : ''}</td>
-                    <td className="box">{st === 'En cours d’acquisition' ? '✕' : ''}</td>
-                    <td className="box">{st === 'Acquise' ? '✕' : ''}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </section>
-        <section>
-          <h3>Mes séances</h3>
-          <table className="livret-table">
-            <thead><tr><th>Date</th><th>Travaillé</th><th>Mot du parrain</th></tr></thead>
-            <tbody>
-              {obs.map((o) => <tr key={o.id}><td>{fmtDate(o.date)}</td><td>{o.competences.join(', ')}</td><td>{o.note || '—'}</td></tr>)}
-              <tr><td className="blank" /><td className="blank" /><td className="blank" /></tr>
-              <tr><td className="blank" /><td className="blank" /><td className="blank" /></tr>
-            </tbody>
-          </table>
-        </section>
-        <section className="livret-foot">
-          <div><h3>Prochaine séance</h3><p>{next ? `${fmtDate(next.date, true)} à ${next.heure}` : 'Date communiquée par l’organisation interne'}</p></div>
-          <div><h3>Mes objectifs</h3><p className="lines" /></div>
-        </section>
-        <section className="signatures">
-          <span>Signature du parrain</span>
-          <span>Signature de l’organisation interne</span>
-          <span>Ma signature</span>
-        </section>
-      </article>
-    </Page>
-  )
-}
-
-export function Tablette() {
-  const { state } = useStore()
-  const p = state.parcours.find((x) => x.id === 'p1')
-  const obs = state.observations.filter((o) => o.parcoursId === 'p1')
-  const comps = competencesFor(p.metier)
-  const acquired = comps.filter((c) => compStatus(obs, c) === 'Acquise').length
-  const next = state.sessions.filter((x) => x.parcoursId === 'p1' && x.statut === 'confirmée' && x.date >= TODAY).sort(byDate)[0]
-  const [tab, setTab] = useState('progression')
-
-  return (
-    <Page title="Version tablette en cellule" subtitle="Piste à terme, si l'administration pénitentiaire l'autorise. Consultation seule, sans messagerie ni internet.">
-      <div className="tablet">
-        <div className="tablet-screen">
-          <div className="tablet-top"><strong>Mon parcours {p.metier.toLowerCase()}</strong><span className="small">{p.personne}</span></div>
-          <div className="tabs">
-            {[['progression', 'Progression'], ['seances', 'Séances'], ['fiches', 'Fiches métier']].map(([k, l]) => <button key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>)}
-          </div>
-          {tab === 'progression' && (
-            <div className="stack">
-              <Progress value={acquired / comps.length} label={`${acquired} compétences acquises sur ${comps.length}`} />
-              <ul className="comp-list">{comps.map((c) => <li key={c}><span>{c}</span><Badge>{compStatus(obs, c)}</Badge></li>)}</ul>
-            </div>
-          )}
-          {tab === 'seances' && (
-            <div className="stack">
-              <Note>Prochaine séance : {next ? `${fmtDate(next.date, true)} à ${next.heure}` : 'à venir'}</Note>
-              {obs.slice().reverse().map((o) => <div key={o.id} className="list-item"><span className="small muted">{fmtDate(o.date)}</span><span className="grow">{o.competences.join(', ')}</span></div>)}
-            </div>
-          )}
-          {tab === 'fiches' && (
-            <div className="cards-grid">
-              {['Lire un plan', 'Les assemblages', 'Sécurité à l’atelier', 'Devenir menuisier : CAP et formations'].map((f) => <Card key={f}><Placeholder label="Illustration" /><strong>{f}</strong></Card>)}
-            </div>
-          )}
-          <p className="small muted center">Messagerie indisponible en détention</p>
-        </div>
-      </div>
+      <h2 className="section-title">Paramètres</h2>
+      <Card title="Notifications et lecture">
+        <label className="check"><input type="checkbox" checked={saved.sms} onChange={(e) => setPref('sms', e.target.checked)} /> SMS pour mes rendez-vous</label>
+        <label className="check"><input type="checkbox" checked={saved.email_notif} onChange={(e) => setPref('email_notif', e.target.checked)} /> E-mail quand je reçois un message</label>
+        <label className="check"><input type="checkbox" checked={saved.falc} onChange={(e) => setPref('falc', e.target.checked)} /> Textes en version facile à lire</label>
+      </Card>
+      <h2 className="section-title">Droits d'accès</h2>
+      <DroitsContent role="personne" />
     </Page>
   )
 }

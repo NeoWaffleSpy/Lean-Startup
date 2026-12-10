@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useStore, uid, log, nowStamp } from '../store'
 import { STATS, ETABLISSEMENTS } from '../data'
-import { Page, Card, Badge, Progress, Field, Tabs, Stat, Note, Table, Bars, Columns, fmtDate, fmtStamp, downloadFile, toCsv } from '../ui'
+import { Page, Card, Badge, Field, Tabs, Stat, Note, Table, Bars, Columns, fmtDate, fmtStamp, downloadFile, toCsv } from '../ui'
+import { DroitsContent } from './socle'
 
 const DOCS = [['identite', "Pièce d'identité"], ['casier', 'Casier judiciaire (B3)'], ['assurance', 'Assurance RC']]
 
@@ -48,7 +49,7 @@ export function BackOffice() {
         <div className="list">
           {pending.length === 0 && <p className="empty">Aucune candidature en attente.</p>}
           {pending.map((a) => {
-            const complete = DOCS.every(([k]) => a.docs?.[k]) && a.integration === 1
+            const complete = DOCS.every(([k]) => a.docs?.[k])
             return (
               <Card key={a.id}>
                 <div className="row between wrap gap">
@@ -61,11 +62,10 @@ export function BackOffice() {
                 <div className="row gap wrap">
                   {DOCS.map(([k, l]) => <Badge key={k} tone={a.docs?.[k] ? 'success' : 'danger'}>{a.docs?.[k] ? '✓' : '✕'} {l}</Badge>)}
                 </div>
-                <Progress value={a.integration || 0} label={`Intégration ${Math.round((a.integration || 0) * 100)} %`} />
                 <div className="row gap wrap">
                   <button className="btn primary" disabled={!complete} onClick={() => decide(a.id, true)}>Valider</button>
                   <button className="btn" onClick={() => decide(a.id, false)}>Refuser</button>
-                  <a className="btn ghost" href="#/plateforme/messagerie">Demander une pièce</a>
+                  <a className="btn ghost" href="#/spip/messagerie">Demander une pièce</a>
                 </div>
               </Card>
             )
@@ -117,7 +117,7 @@ export function BackOffice() {
                   <Field label="Résolution"><textarea rows={2} value={resolution} onChange={(e) => setResolution(e.target.value)} placeholder="Décision, médiation, suite donnée…" /></Field>
                   <div className="row gap wrap">
                     <button className="btn primary" disabled={!resolution.trim()} onClick={() => setLitige('Clôturé')}>Clôturer</button>
-                    <a className="btn ghost" href="#/plateforme/messagerie">Contacter les parties</a>
+                    <a className="btn ghost" href="#/spip/messagerie">Contacter les parties</a>
                   </div>
                 </div>
               )}
@@ -165,6 +165,8 @@ export function Stats() {
         </Card>
       </div>
       <Note tone="neutral">Statistiques agrégées et anonymisées : aucune donnée individuelle n'est exposée.</Note>
+      <h2 className="section-title">Droits d'accès</h2>
+      <DroitsContent role="spip" />
     </Page>
   )
 }

@@ -5,11 +5,11 @@ import { APP_NAME } from './data'
 import Landing from './pages/Landing'
 import Connexion from './pages/Connexion'
 import { Mark, ROLE_COLORS } from './Logo'
-import { Agenda, Annulation, Carnet, Profil, Integration, Contrepartie, artisanBadges } from './pages/artisan'
+import { Agenda, Annulation, Carnet, Profil, Heures, artisanBadges } from './pages/artisan'
 import { Tableau, Demandes, Annuaire, Planification, Alertes, Relais, Ateliers, spipBadges } from './pages/spip'
-import { Compte, Portfolio, Livret, Tablette } from './pages/personne'
+import { Compte, Portfolio, ProfilPersonne } from './pages/personne'
 import { BackOffice, Stats, Rapports, plateformeBadges } from './pages/plateforme'
-import { Messagerie, Droits, Journal } from './pages/socle'
+import { Messagerie, Journal } from './pages/socle'
 
 const item = (key, label, component, badge, group) => ({ key, label, component, badge, group })
 const ADMIN = 'Administration'
@@ -22,9 +22,7 @@ export const ROLES = {
       item('carnet', 'Carnet', Carnet),
       item('messagerie', 'Messagerie', Messagerie),
       item('profil', 'Profil', Profil),
-      item('integration', 'Intégration', Integration),
-      item('contrepartie', 'Contrepartie', Contrepartie),
-      item('droits', "Droits d'accès", Droits),
+      item('heures', 'Heures et attestations', Heures),
     ],
     hidden: [item('annulation', 'Annulation', Annulation)],
   },
@@ -40,7 +38,6 @@ export const ROLES = {
       item('relais', 'Passage de relais', Relais),
       item('ateliers', 'Ateliers', Ateliers),
       item('journal', 'Consentements et journal', Journal),
-      item('droits', "Droits d'accès", Droits),
       item('backoffice', 'Back-office', BackOffice, plateformeBadges.backoffice, ADMIN),
       item('stats', 'Statistiques', Stats, undefined, ADMIN),
       item('rapports', 'Rapports', Rapports, undefined, ADMIN),
@@ -53,9 +50,7 @@ export const ROLES = {
       item('portfolio', 'Portfolio', Portfolio),
       item('messagerie', 'Messagerie', Messagerie),
       item('consentement', 'Consentements', Journal),
-      item('livret', 'Livret (détention)', Livret),
-      item('tablette', 'Tablette (à terme)', Tablette),
-      item('droits', "Droits d'accès", Droits),
+      item('profil', 'Profil', ProfilPersonne),
     ],
   },
 }
@@ -81,7 +76,7 @@ function Topbar({ roleKey, current }) {
   const notif = role?.notifications
   return (
     <header className={`topbar ${role ? 'in-role' : ''}`}>
-      <a className="brand" href="#/"><Mark className="brand-mark" mono={ROLE_COLORS[roleKey] || '#9a1449'} />{APP_NAME}<span className="tag">POC</span></a>
+      <a className="brand" href="#/"><Mark className="brand-mark" mono={ROLE_COLORS[roleKey] || '#9a1449'} />{APP_NAME}</a>
       <div className="topbar-right">
         {role && <span className="persona small muted">{role.persona}</span>}
         {notif && (

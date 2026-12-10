@@ -49,8 +49,8 @@ const artisans = [
   { id: 'a5', nom: 'Thomas Girard', metier: 'Mécanique', ville: 'Brennac', distance: 18, rayon: 30, dispos: ['jeu-am', 'ven-am'], ateliers: ['domicile'], filleulsMax: 2, savoirFaire: ['Entretien', 'Diagnostic'], statut: 'validé', depuis: '2026-06-01' },
   { id: 'a6', nom: 'Nadia Benali', metier: 'Couture', ville: 'Lorval', distance: 35, rayon: 40, dispos: ['lun-pm', 'mar-pm'], ateliers: ['detention'], filleulsMax: 2, savoirFaire: ['Retouche', 'Patronage'], statut: 'validé', depuis: '2026-01-08' },
   { id: 'a9', nom: 'Karim Ouali', metier: 'Électricité', ville: 'Brennac', distance: 30, rayon: 35, dispos: ['sam-am'], ateliers: ['domicile'], filleulsMax: 1, savoirFaire: ['Tertiaire'], statut: 'validé', depuis: '2026-07-10' },
-  { id: 'a7', nom: 'Julien Perrin', metier: 'Maçonnerie', ville: 'Valmont', distance: 15, rayon: 25, dispos: ['mar-am'], ateliers: ['detention'], filleulsMax: 1, savoirFaire: ['Gros œuvre'], statut: 'en attente', depuis: '2026-11-30', docs: { identite: true, casier: true, assurance: false }, integration: 0.75 },
-  { id: 'a8', nom: 'Élodie Roux', metier: 'Peinture en bâtiment', ville: 'Saint-Aubin', distance: 22, rayon: 30, dispos: ['jeu-pm'], ateliers: ['detention', 'domicile'], filleulsMax: 2, savoirFaire: ['Enduits', 'Papier peint'], statut: 'en attente', depuis: '2026-11-21', docs: { identite: true, casier: true, assurance: true }, integration: 1 },
+  { id: 'a7', nom: 'Julien Perrin', metier: 'Maçonnerie', ville: 'Valmont', distance: 15, rayon: 25, dispos: ['mar-am'], ateliers: ['detention'], filleulsMax: 1, savoirFaire: ['Gros œuvre'], statut: 'en attente', depuis: '2026-11-30', docs: { identite: true, casier: true, assurance: false } },
+  { id: 'a8', nom: 'Élodie Roux', metier: 'Peinture en bâtiment', ville: 'Saint-Aubin', distance: 22, rayon: 30, dispos: ['jeu-pm'], ateliers: ['detention', 'domicile'], filleulsMax: 2, savoirFaire: ['Enduits', 'Papier peint'], statut: 'en attente', depuis: '2026-11-21', docs: { identite: true, casier: true, assurance: true } },
 ]
 
 const parcours = [
@@ -91,13 +91,6 @@ const observations = [
   { id: 'o7', sessionId: 's16', parcoursId: 'p6', date: '2026-11-02', competences: ['Assemblage machine', 'Finitions main'], attitude: 'Très bonne', note: 'Veste terminée.' },
 ]
 
-const integration = [
-  { id: 'presentation', titre: 'Présentation du projet', duree: '5 min', done: true, contenu: ['Pourquoi des artisans en détention', 'Le rôle de l’organisation interne et de la plateforme', 'Ce que l’on attend d’un parrain'] },
-  { id: 'securite', titre: 'Règles de sécurité en détention', duree: '15 min', done: true, contenu: ['Contrôles à l’entrée et objets interdits', 'Comptage des outils en début et fin de séance', 'Conduite à tenir en cas d’incident'] },
-  { id: 'formation', titre: 'Accompagner ce public', duree: '30 min', done: false, contenu: ['Poser un cadre bienveillant et clair', 'Ne jamais interroger sur les faits ou la condamnation', 'Encourager la progression, gérer les absences'] },
-  { id: 'charte', titre: 'Signature de la charte du parrain', duree: '5 min', done: false, contenu: ['Respecter la confidentialité', 'Prévenir l’organisation interne de toute absence', 'Ne pas échanger hors de la messagerie de la plateforme', 'Ne rien remettre à la personne sans accord de l’établissement'] },
-]
-
 const heures = [
   { id: 'h1', date: '2026-12-03', duree: 2, libelle: 'Séance Yassine Amrani', statut: 'en attente' },
   { id: 'h2', date: '2026-12-01', duree: 2, libelle: 'Séance Julien Moreau', statut: 'en attente' },
@@ -109,8 +102,8 @@ const heures = [
 ]
 
 const attestations = [
-  { id: 't1', titre: 'Attestation de bénévolat — 3e trimestre 2026', date: '2026-10-01' },
-  { id: 't2', titre: 'Attestation de bénévolat — 2e trimestre 2026', date: '2026-07-01' },
+  { id: 't1', titre: 'Attestation d’intervention — 3e trimestre 2026', date: '2026-10-01' },
+  { id: 't2', titre: 'Attestation d’intervention — 2e trimestre 2026', date: '2026-07-01' },
 ]
 
 const alertes = [
@@ -238,7 +231,7 @@ const personneAttestations = [
 ]
 
 export const initialState = {
-  artisans, parcours, sessions, observations, integration, heures, attestations,
+  artisans, parcours, sessions, observations, heures, attestations,
   alertes, salles, creneaux, materiel, consignes, conversations, consentements, journal,
   litiges, portfolio, validations, personneAttestations,
   controles: {},

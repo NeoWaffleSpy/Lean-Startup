@@ -351,7 +351,6 @@ export default function Landing() {
             ))}
           </div>
         </section>
-
         <section data-brake className="l-crew" id="equipe" data-tone="cream">
           <header className="l-section-head" data-reveal>
             <h2 className="l-display">L’équipe</h2>
