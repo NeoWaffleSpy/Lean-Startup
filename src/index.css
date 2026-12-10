@@ -163,6 +163,8 @@ select { width: auto; max-width: 100%; }
   gap: 12px;
   min-width: 0;
 }
+.mobile-only { display: none; }
+.card-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .card.highlight { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -365,6 +367,16 @@ select { width: auto; max-width: 100%; }
   .table tr.collapsible td:first-child::before { display: none; }
   .table tr.collapsible td:first-child > * { max-width: none; }
   .table .row-toggle { display: inline-flex; }
+  .mobile-only { display: revert; }
+  .btn.mobile-only { display: inline-flex; }
+  .desktop-only { display: none; }
+  .obs-history { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .obs-history h3 { margin: 0; font-size: 1rem; }
+  .card.collapsible .card-toggle { display: inline-flex; }
+  .card.collapsible .card-head { position: relative; flex-wrap: nowrap; }
+  .card.collapsible .card-toggle::after { content: ""; position: absolute; inset: -18px; }
+  .card.collapsible:not(.open) { gap: 0; }
+  .card.collapsible:not(.open) .card-body { display: none; }
   .row-toggle::after { content: ""; position: absolute; inset: 0; }
   .table tr.collapsible { position: relative; }
   .table tr.collapsible td:not(:first-child) { position: relative; z-index: 1; }

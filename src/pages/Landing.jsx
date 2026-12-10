@@ -8,6 +8,11 @@ import manifeste from '../assets/manifeste.jpg'
 import artisans from '../assets/artisans.jpg'
 import organisation from '../assets/organisation.jpg'
 import personnes from '../assets/personnes.jpg'
+import equipe1 from '../assets/equipe1.jpg'
+import equipe2 from '../assets/equipe2.jpg'
+import equipe3 from '../assets/equipe3.jpg'
+import equipe4 from '../assets/equipe4.jpg'
+import equipe5 from '../assets/equipe5.webp'
 
 const clamp = (v) => Math.max(0, Math.min(1, v))
 
@@ -171,11 +176,17 @@ const PROMISES = [
 const NAV = [['transmettre', 'Transmettre'], ['ensemble', 'Ensemble'], ['confiance', 'En confiance'], ['equipe', 'L’équipe']]
 
 const TEAM = [
-  ['Prénom Nom', 'Fondateur·rice'],
-  ['Prénom Nom', 'Relation artisans'],
-  ['Prénom Nom', 'Partenariats institutionnels'],
-  ['Prénom Nom', 'Produit et design'],
-  ['Prénom Nom', 'Développement'],
+  ['Direction artistique', [
+    ['Elisa RIGAULT-FELIZ', 'Directrice artistique', equipe1],
+    ['Manon COLELLA', 'Graphiste Designer', equipe5],
+  ]],
+  ['Marketing digital', [
+    ['Charlene TYACK', 'Responsable des relations artisanales', equipe2],
+    ['Lea BERTIERI', 'Responsable communication et marketing', equipe4],
+  ]],
+  ['Technologie', [
+    ['Nathan CABA', 'Lead développeur fullstack', equipe3],
+  ]],
 ]
 
 export default function Landing() {
@@ -356,18 +367,25 @@ export default function Landing() {
             <h2 className="l-display">L’équipe</h2>
             <p>Les personnes qui portent {APP_NAME} au quotidien.</p>
           </header>
-          <ul className="l-crew-list">
-            {TEAM.map(([name, role], i) => (
-              <li key={i} className="l-member" data-reveal style={{ '--d': `${i * 90}ms` }}>
-                <div className="l-placeholder l-member-photo" aria-hidden="true"><span>Photo</span></div>
-                <strong>{name}</strong>
-                <span>{role}</span>
-              </li>
+          <div className="l-crew-groups">
+            {TEAM.map(([group, members], g) => (
+              <section key={group} className="l-crew-group" style={{ '--n': members.length }}>
+                <h3 className="l-crew-title" data-reveal>{group}</h3>
+                <ul className="l-crew-list">
+                  {members.map(([name, role, photo], i) => (
+                    <li key={name} className="l-member" data-reveal style={{ '--d': `${(g * 2 + i) * 90}ms` }}>
+                      <img className="l-member-photo" src={photo} alt={`${name}, ${role}`} loading="lazy" />
+                      <strong>{name}</strong>
+                      <span>{role}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
           <blockquote className="l-quote" data-reveal>
-            <p>« Transmettre un métier, c’est rendre à quelqu’un la possibilité de se projeter. »</p>
-            <footer>Prénom Nom, fondateur·rice de {APP_NAME}</footer>
+            <p>« Une nation ne doit pas être jugée selon la manière dont elle traite ses citoyens les plus éminents, mais ses citoyens les plus démunis. »</p>
+            <footer>Nelson Mandela, <cite>Un long chemin vers la liberté</cite></footer>
           </blockquote>
         </section>
       </main>

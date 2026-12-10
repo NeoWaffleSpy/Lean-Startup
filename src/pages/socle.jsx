@@ -100,7 +100,7 @@ export function Droits({ role }) {
 export function DroitsContent({ role }) {
   return (
     <>
-      <Card title="Qui voit quoi">
+      <Card title="Qui voit quoi" collapsible>
         <div className="table-wrap">
           <table className="table matrix">
             <thead><tr><th>Donnée</th>{COLS.map((c) => <th key={c} className={c === role ? 'current' : ''}>{ROLE_LABELS[c]}</th>)}</tr></thead>
@@ -116,10 +116,10 @@ export function DroitsContent({ role }) {
         </div>
       </Card>
       <div className="col2 even">
-        <Card title={`Ce que vous ne voyez jamais (${ROLE_LABELS[role]})`}>
+        <Card title={`Ce que vous ne voyez jamais (${ROLE_LABELS[role]})`} collapsible>
           <ul>{NEVER[role].map((n) => <li key={n}>{n}</li>)}</ul>
         </Card>
-        <Card title="Données sensibles et RGPD">
+        <Card title="Données sensibles et RGPD" collapsible>
           <ul>
             <li>Les données liées à une condamnation relèvent de l'article 10 du RGPD : la plateforme ne les stocke pas.</li>
             <li>Minimisation : seuls le nom, le prénom, le métier visé, la motivation et la date de sortie prévue sont stockés. Aucune donnée personnelle non pertinente (adresse, numéro d’écrou, situation familiale…).</li>

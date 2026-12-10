@@ -184,6 +184,7 @@ export function Carnet({ params }) {
   const [comps, setComps] = useState([])
   const [attitude, setAttitude] = useState('Correcte')
   const [note, setNote] = useState('')
+  const [history, setHistory] = useState(false)
 
   if (!p) return <Page title="Carnet de progression"><p className="empty">Aucun filleul en cours.</p></Page>
   const list = competencesFor(p.metier)
@@ -209,6 +210,22 @@ export function Carnet({ params }) {
     notify('Observation enregistrée')
   }
 
+  const timeline = (
+    <ShowMore items={obs}>{(shown) => (
+    <div className="timeline">
+      {shown.map((o) => (
+        <div className="timeline-item" key={o.id}>
+          <span className="small muted">{fmtDate(o.date, true)}</span>
+          <div className="chips static">{o.competences.map((c) => <span key={c} className="chip on">{c}</span>)}</div>
+          <span className="small">Attitude : {o.attitude}</span>
+          {o.note && <p>{o.note}</p>}
+        </div>
+      ))}
+      {obs.length === 0 && <p className="empty">Aucune observation pour le moment.</p>}
+    </div>
+    )}</ShowMore>
+  )
+
   return (
     <Page title="Carnet de progression" subtitle="Quelques clics après chaque séance, depuis votre téléphone.">
       <Tabs tabs={filleuls.map((f) => [f.id, f.personne])} value={pid} onChange={switchTo} />
@@ -232,6 +249,13 @@ export function Carnet({ params }) {
             <textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Quelques mots…" />
           </Field>
           <button className="btn primary" type="submit" disabled={!sessionId || comps.length === 0}>Enregistrer</button>
+          <button type="button" className="btn mobile-only" aria-expanded={history} onClick={() => setHistory(!history)}>{history ? 'Masquer l’historique' : 'Historique'}</button>
+          {history && (
+            <div className="mobile-only obs-history">
+              <h3>Historique des observations</h3>
+              {timeline}
+            </div>
+          )}
         </form>
 
         <Card title="Compétences">
@@ -246,20 +270,8 @@ export function Carnet({ params }) {
         </Card>
       </div>
 
-      <Card title="Observations">
-        <ShowMore items={obs}>{(shown) => (
-        <div className="timeline">
-          {shown.map((o) => (
-            <div className="timeline-item" key={o.id}>
-              <span className="small muted">{fmtDate(o.date, true)}</span>
-              <div className="chips static">{o.competences.map((c) => <span key={c} className="chip on">{c}</span>)}</div>
-              <span className="small">Attitude : {o.attitude}</span>
-              {o.note && <p>{o.note}</p>}
-            </div>
-          ))}
-          {obs.length === 0 && <p className="empty">Aucune observation pour le moment.</p>}
-        </div>
-        )}</ShowMore>
+      <Card title="Observations" className="desktop-only">
+        {timeline}
       </Card>
     </Page>
   )

@@ -56,16 +56,23 @@ export function Page({ title, subtitle, actions, children }) {
   )
 }
 
-export function Card({ title, actions, children, className = '' }) {
+export function Card({ title, actions, children, className = '', collapsible = false }) {
+  const [open, setOpen] = useState(false)
+  const cls = collapsible ? ` collapsible${open ? ' open' : ''}` : ''
   return (
-    <section className={`card ${className}`}>
+    <section className={`card ${className}${cls}`}>
       {(title || actions) && (
         <div className="card-head">
           {title && <h2>{title}</h2>}
           {actions}
+          {collapsible && (
+            <button type="button" className="row-toggle card-toggle" aria-expanded={open} aria-label={open ? 'Replier' : 'Déplier'} onClick={() => setOpen(!open)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+          )}
         </div>
       )}
-      {children}
+      {collapsible ? <div className="card-body">{children}</div> : children}
     </section>
   )
 }
