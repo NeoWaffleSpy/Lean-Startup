@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import './landing.css'
-import { useStore } from '../store'
 import { APP_NAME } from '../data'
 import { Logo, Mark, COLORS } from '../Logo'
 import humains from '../assets/humains.png'
@@ -190,7 +189,6 @@ const TEAM = [
 ]
 
 export default function Landing() {
-  const { reset } = useStore()
   const root = useRef(null)
   const hero = useRef(null)
   const manifesto = useRef(null)
@@ -392,8 +390,10 @@ export default function Landing() {
 
       <footer className="l-footer">
         <span>© 2026 {APP_NAME} · preuve de concept</span>
-        <span>Données fictives, stockées uniquement dans votre navigateur.</span>
-        <button type="button" onClick={() => { if (window.confirm('Remettre la démo à zéro ?')) reset() }}>Réinitialiser la démo</button>
+        <nav className="l-footer-links" aria-label="Liens légaux">
+          <a href="#/mentions-legales">Mentions légales</a>
+          <a href="#/contact">Contact</a>
+        </nav>
       </footer>
     </div>
   )

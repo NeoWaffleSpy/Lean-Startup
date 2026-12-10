@@ -250,6 +250,8 @@
   padding: 28px 8vw 28px calc(var(--rail) + 8vw);
   font-size: 13px;
 }
+.l-footer-links { display: flex; gap: 24px; }
+.l-footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
 .l-footer button { font: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 6px 0; color: inherit; }
 
 [data-reveal] { opacity: 0; transform: translateY(30px); transition: opacity 0.9s var(--ease) var(--d, 0ms), transform 0.9s var(--ease) var(--d, 0ms); }
@@ -330,3 +332,17 @@
 .l-login-list a:hover .l-login-arrow { transform: translateX(6px); }
 .l-login-back { margin-top: 12px; font-size: 14px; }
 .l-break { display: block; height: 0.6em; }
+.l-legal { width: min(720px, 100%); }
+.l-legal section { display: flex; flex-direction: column; gap: 8px; }
+.l-legal h2 { margin: 12px 0 0; font-size: 20px; }
+.l-legal p { margin: 0; font-size: 15px; line-height: 1.6; }
+.l-legal a { color: inherit; }
+.l-form { display: flex; flex-direction: column; gap: 16px; }
+.l-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.l-form input, .l-form select, .l-form textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 12px 14px; border: 1.5px solid color-mix(in srgb, var(--ink) 20%, transparent); border-radius: 10px; background: #fff; color: inherit; }
+.l-form input:focus-visible, .l-form select:focus-visible, .l-form textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.l-form .l-form-check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; }
+.l-form-check input { margin-top: 3px; padding: 0; width: 18px; height: 18px; flex: none; accent-color: var(--orange); }
+.l-form-submit { align-self: flex-start; font: inherit; font-weight: 700; padding: 12px 28px; border: 0; border-radius: 999px; background: var(--orange); color: #fff; cursor: pointer; }
+.l-legal-mark { display: block; width: 52px; margin-bottom: 8px; }
+.l-legal-mark svg { display: block; width: 100%; height: auto; }

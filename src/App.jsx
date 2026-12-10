@@ -4,6 +4,7 @@ import { useStore } from './store'
 import { APP_NAME } from './data'
 import Landing from './pages/Landing'
 import Connexion from './pages/Connexion'
+import { MentionsLegales, Contact } from './pages/Legal'
 import { Mark, ROLE_COLORS } from './Logo'
 import { Agenda, Annulation, Carnet, Profil, Heures, artisanBadges } from './pages/artisan'
 import { Tableau, Demandes, Annuaire, Planification, Alertes, Relais, Ateliers, spipBadges } from './pages/spip'
@@ -102,6 +103,8 @@ export default function App() {
   const role = ROLES[roleKey]
 
   if (roleKey === 'connexion') return <Connexion />
+  if (roleKey === 'mentions-legales') return <MentionsLegales />
+  if (roleKey === 'contact') return <Contact />
 
   if (!role) {
     return <Landing />
