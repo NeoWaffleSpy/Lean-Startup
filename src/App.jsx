@@ -119,7 +119,7 @@ export default function App() {
   const link = (i) => `#/${roleKey}/${i.key}`
 
   return (
-    <div className="app">
+    <div className={`app theme-${roleKey}`}>
       <Topbar roleKey={roleKey} current={current} />
       <div className="shell">
         <nav className="sidebar" aria-label="Navigation">

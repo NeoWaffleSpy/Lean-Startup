@@ -4,6 +4,10 @@ import { useStore } from '../store'
 import { APP_NAME } from '../data'
 import { Logo, Mark, COLORS } from '../Logo'
 import humains from '../assets/humains.png'
+import manifeste from '../assets/manifeste.jpg'
+import artisans from '../assets/artisans.jpg'
+import organisation from '../assets/organisation.jpg'
+import personnes from '../assets/personnes.jpg'
 
 const clamp = (v) => Math.max(0, Math.min(1, v))
 
@@ -139,27 +143,21 @@ function Count({ to, suffix = '' }) {
   return <span ref={ref}>{v}{suffix}</span>
 }
 
-const Icon = {
-  demande: <svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z" /><path d="M9 10h6M9 14h6M9 18h3" /></svg>,
-  lien: <svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-9 9-9s6 3 9 9" /><path d="M3 17h18M8 17v-4M12 17V8M16 17v-4" /></svg>,
-  atelier: <svg viewBox="0 0 24 24"><path d="M4 20l8-8" /><path d="M11 5l3-2 7 7-2 3-3-1-4 4-2-2 4-4z" /></svg>,
-  sortie: <svg viewBox="0 0 24 24"><path d="M5 21V4h9v17" /><path d="M14 12h6M17 9l3 3-3 3" /><circle cx="11" cy="12" r=".6" /></svg>,
-}
-
 const STEP_COLORS = [[COLORS.bleu, '#1e211f'], [COLORS.vert, '#1e211f'], [COLORS.orange, '#1e211f'], [COLORS.bordeau, '#fbf7f2']]
 
 const STEPS = [
-  ['demande', 'La demande', 'L’organisation interne décrit le projet de la personne avec le strict nécessaire : nom, prénom, métier visé, motivation, date de sortie. Rien d’autre.'],
-  ['lien', 'La mise en relation', 'Un artisan validé par la plateforme, proche de l’établissement, accepte de devenir parrain. L’organisation interne valide le parcours.'],
-  ['atelier', 'Les séances', 'L’organisation interne fixe les dates avec l’artisan. À l’atelier, on apprend en faisant ; après chaque séance, l’artisan note les progrès en quelques clics.'],
-  ['sortie', 'La sortie', 'Avec l’accord de la personne en réinsertion, le dossier passe au milieu ouvert ou à France Travail. Elle garde son parcours, ses attestations et son portfolio.'],
+  ['La demande', 'L’organisation interne décrit le projet de la personne avec le strict nécessaire : nom, prénom, métier visé, motivation, date de sortie. Rien d’autre.'],
+  ['La mise en relation', 'Un artisan validé par la plateforme, proche de l’établissement, accepte de devenir parrain. L’organisation interne valide le parcours.'],
+  ['Les séances', 'L’organisation interne fixe les dates avec l’artisan. À l’atelier, on apprend en faisant ; après chaque séance, l’artisan note les progrès en quelques clics.'],
+  ['La sortie', 'Avec l’accord de la personne en réinsertion, le dossier passe au milieu ouvert ou à France Travail. Elle garde son parcours, ses attestations et son portfolio.'],
 ]
 
+const PHOTOS = { artisan: artisans, spip: organisation, personne: personnes }
+
 const ACTORS = [
-  ['artisan', 'Les artisans', 'Menuisiers, couturières, boulangers… Ils transmettent leur métier, à leur rythme, entre deux chantiers.', 'Espace artisan'],
-  ['spip', 'L’organisation interne', 'Conseillers et établissements construisent les parcours, fixent les séances et préparent la sortie.', 'Espace organisation'],
-  ['personne', 'Les personnes accompagnées', 'Elles apprennent un métier, gardent la trace de leurs progrès et repartent avec un portfolio.', 'Espace personne'],
-  //['plateforme', `L’équipe ${APP_NAME}`, 'Elle valide les artisans, veille à la qualité et mesure l’impact pour convaincre financeurs et établissements.', 'Back-office'],
+  ['artisan', 'Les artisans', 'Menuisiers, couturières, boulangers… Ils transmettent leur métier, à leur rythme, entre deux chantiers.'],
+  ['spip', 'L’organisation interne', 'Conseillers et établissements construisent les parcours, fixent les séances et préparent la sortie.'],
+  ['personne', 'Les personnes accompagnées', 'Elles apprennent un métier, gardent la trace de leurs progrès et repartent avec un portfolio.'],
 ]
 
 const PROMISES = [
@@ -170,17 +168,15 @@ const PROMISES = [
   'Pensé pour **le téléphone,** parce que les artisans l’utilisent entre deux chantiers.',
 ]
 
-const NAV = [['transmettre', 'Transmettre'], ['ensemble', 'Ensemble'], ['confiance', 'En confiance'], ['suite', 'Pour la suite']]
+const NAV = [['transmettre', 'Transmettre'], ['ensemble', 'Ensemble'], ['confiance', 'En confiance'], ['equipe', 'L’équipe']]
 
-function Portrait({ kind }) {
-  const shapes = {
-    artisan: <><path d="M20 120 L60 30 L100 120 Z" /><rect x="70" y="70" width="60" height="16" transform="rotate(-25 100 78)" /></>,
-    spip: <><rect x="30" y="34" width="70" height="86" /><path d="M44 56h42M44 72h42M44 88h26" /><circle cx="112" cy="40" r="16" /></>,
-    personne: <><path d="M75 128 C75 90 75 70 75 50" /><path d="M75 82 C55 80 42 66 40 46 C60 48 73 62 75 82Z" /><path d="M75 66 C93 62 106 48 108 30 C90 32 77 46 75 66Z" /></>,
-    plateforme: <><circle cx="40" cy="50" r="12" /><circle cx="110" cy="44" r="12" /><circle cx="76" cy="110" r="12" /><path d="M50 56l50-8M46 60l24 40M104 54l-22 46" /></>,
-  }
-  return <svg className={`l-portrait ${kind}`} viewBox="0 0 150 150" aria-hidden="true">{shapes[kind]}</svg>
-}
+const TEAM = [
+  ['Prénom Nom', 'Fondateur·rice'],
+  ['Prénom Nom', 'Relation artisans'],
+  ['Prénom Nom', 'Partenariats institutionnels'],
+  ['Prénom Nom', 'Produit et design'],
+  ['Prénom Nom', 'Développement'],
+]
 
 export default function Landing() {
   const { reset } = useStore()
@@ -191,7 +187,7 @@ export default function Landing() {
   const promises = useRef(null)
   const [tone, setTone] = useState('cream')
   const [active, setActive] = useState('')
-  const [scrolled, setScrolled] = useState(false)
+  const [pastHero, setPastHero] = useState(false)
   useScrollProgress(hero)
   useScrollProgress(manifesto, { pin: true })
   const step = useScrollProgress(steps, { pin: true, steps: STEPS.length })
@@ -207,7 +203,7 @@ export default function Landing() {
         raf = 0
         el.style.setProperty('--scroll', String(window.scrollY))
         el.style.setProperty('--float-color', scrollTint(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)))
-        setScrolled(window.scrollY > window.innerHeight * 0.6)
+        setPastHero(window.scrollY > hero.current.offsetHeight * 0.9)
       })
     }
     onScroll()
@@ -242,18 +238,19 @@ export default function Landing() {
 
   return (
     <div className={`landing tone-${tone}`} ref={root}>
-      <a className="l-logo" href="#/" onClick={scrollToId('top')} aria-label={`${APP_NAME}, retour en haut`}>
-        <Mark />
-      </a>
-
-      <nav className={`l-nav ${scrolled ? 'show' : ''}`} aria-label="Sections">
-        <ul>
-          {NAV.map(([id, label]) => (
-            <li key={id}><a href="#/" onClick={scrollToId(id)} className={active === id ? 'active' : ''}>{label}</a></li>
-          ))}
-        </ul>
-      </nav>
-      <a className="l-cta-top" href="#/connexion">Se connecter</a>
+      <header className="l-header">
+        <a className={`l-logo ${pastHero ? 'show' : ''}`} tabIndex={pastHero ? undefined : -1} href="#/" onClick={scrollToId('top')} aria-label={`${APP_NAME}, retour en haut`}>
+          <Mark />
+        </a>
+        <nav className="l-nav" aria-label="Sections">
+          <ul>
+            {NAV.map(([id, label]) => (
+              <li key={id}><a href="#/" onClick={scrollToId(id)} className={active === id ? 'active' : ''}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <a className="l-cta-top" href="#/connexion">Se connecter</a>
+      </header>
 
       <div className="l-float" aria-hidden="true">
         <Mark mono="currentColor" />
@@ -266,13 +263,12 @@ export default function Landing() {
             <div className="l-hero-left">
               <div className="l-hero-logo" aria-hidden="true"><Logo title="" /></div>
               <div className="l-hero-text">
-                <p className="l-hero-welcome">Parce qu’un savoir-faire ouvre des portes que les murs referment.</p>
+                <p className="l-hero-welcome">Bienvenue</p>
+                <p className="l-hero-lead">Parce qu’un savoir-faire ouvre des portes que les murs referment.</p>
+                <div className="l-hero-art"><img src={humains} alt="" /></div>
               </div>
             </div>
-            <div className="l-hero-art"><img src={humains} alt="" /></div>
           </div>
-          <p className="l-hero-caption" data-reveal>Démonstrateur · données fictives</p>
-          <a className="l-scroll-hint" href="#/" onClick={scrollToId('manifeste')}>Faites défiler <span aria-hidden="true">↓</span></a>
         </section>
 
         <section data-brake className="l-manifesto" id="manifeste" data-tone="cream" ref={manifesto}>
@@ -280,6 +276,7 @@ export default function Landing() {
             <p className="l-manifesto-text">
               <Words text={`**${APP_NAME}** est une plateforme qui centralise les dispositifs de **réinsertion professionnelle** des personnes détenues, sans les remplacer.\n Elle met en relation les **conseillers SPIP** avec des **artisans de métiers en tension,** prêts à **s’engager** comme mentors. Ensemble, ils orientent la personne vers les **formations** existantes, organisent des immersions et **préparent son embauche.**`} />
             </p>
+            <img className="l-manifesto-img" src={manifeste} alt="Deux artisans penchés ensemble sur un ouvrage en atelier" />
           </div>
         </section>
 
@@ -294,10 +291,10 @@ export default function Landing() {
               <p>Quatre étapes, de la première demande au premier emploi. L’artisan transmet, l’organisation interne planifie, la personne garde tout ce qu’elle a appris.</p>
             </header>
             <ol className="l-cards">
-              {STEPS.map(([icon, title, text], i) => (
+              {STEPS.map(([title, text], i) => (
                 <li key={title} className={`l-card ${i === step ? 'open' : ''} ${i < step ? 'past' : ''}`} style={{ '--c': STEP_COLORS[i][0], '--fg': STEP_COLORS[i][1] }}>
                   <div className="l-card-head">
-                    <span className="l-icon">{Icon[icon]}</span>
+                    <span className="l-icon"><Mark mono="currentColor" /></span>
                     <h3>{title}</h3>
                     <span className="l-card-num">0{i + 1}</span>
                   </div>
@@ -314,13 +311,12 @@ export default function Landing() {
             <p>{APP_NAME}, c’est d’abord des gens qui se font confiance. <strong>Des artisans engagés,</strong> des conseillers qui connaissent le terrain, et des personnes qui préparent leur avenir. <strong>Chacun a son espace,</strong> pensé pour son quotidien.</p>
           </header>
           <div className="l-actors">
-            {ACTORS.map(([kind, title, text, cta], i) => (
-              <a key={kind} className="l-actor" href={`#/${kind}`} data-reveal style={{ '--d': `${i * 110}ms` }}>
-                <div className="l-actor-visual"><Portrait kind={kind} /></div>
+            {ACTORS.map(([kind, title, text], i) => (
+              <div key={kind} className="l-actor" data-reveal style={{ '--d': `${i * 110}ms` }}>
+                <div className="l-actor-visual"><img className="l-actor-photo" src={PHOTOS[kind]} alt="" /></div>
                 <h3>{title}</h3>
                 <p>{text}</p>
-                <span className="l-link">{cta} <span aria-hidden="true">→</span></span>
-              </a>
+              </div>
             ))}
           </div>
         </section>
@@ -356,16 +352,24 @@ export default function Landing() {
           </div>
         </section>
 
-        <section data-brake className="l-contact" id="suite" data-tone="cream">
-          <div className="l-contact-band">
-            <p className="l-kicker" data-reveal>Convaincu·e ? Alors transmettons ensemble !</p>
-            <p className="l-contact-title" data-reveal>Explorer le démonstrateur</p>
-            <ul className="l-doors">
-              {[['artisan', 'Je suis artisan'], ['spip', 'Organisation interne'], ['personne', 'Je suis accompagné·e']].map(([k, l], i) => (
-                <li key={k} data-reveal style={{ '--d': `${i * 80}ms` }}><a href={`#/${k}`}>{l}<span aria-hidden="true">→</span></a></li>
-              ))}
-            </ul>
-          </div>
+        <section data-brake className="l-crew" id="equipe" data-tone="cream">
+          <header className="l-section-head" data-reveal>
+            <h2 className="l-display">L’équipe</h2>
+            <p>Les personnes qui portent {APP_NAME} au quotidien.</p>
+          </header>
+          <ul className="l-crew-list">
+            {TEAM.map(([name, role], i) => (
+              <li key={i} className="l-member" data-reveal style={{ '--d': `${i * 90}ms` }}>
+                <div className="l-placeholder l-member-photo" aria-hidden="true"><span>Photo</span></div>
+                <strong>{name}</strong>
+                <span>{role}</span>
+              </li>
+            ))}
+          </ul>
+          <blockquote className="l-quote" data-reveal>
+            <p>« Transmettre un métier, c’est rendre à quelqu’un la possibilité de se projeter. »</p>
+            <footer>Prénom Nom, fondateur·rice de {APP_NAME}</footer>
+          </blockquote>
         </section>
       </main>
 

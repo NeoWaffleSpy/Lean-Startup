@@ -91,7 +91,10 @@ select { width: auto; max-width: 100%; }
 .btn.lg { min-height: 48px; padding: 12px 20px; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-.app { min-height: 100vh; }
+.app { min-height: 100vh; background: var(--bg); --role: #9a1449; }
+.app.theme-artisan { --role: #d2d050; --accent: #626114; --accent-soft: #f3f2cf; --bg: #f8f8ef; --hover: #efeedb; }
+.app.theme-spip { --role: #cdeaf9; --accent: #1f6286; --accent-soft: #dcf0fb; --bg: #f3f8fb; --hover: #e7f1f7; }
+.app.theme-personne { --role: #e9511d; --accent: #b83c0f; --accent-soft: #fde3d8; --bg: #fbf5f2; --hover: #f6e8e1; }
 .topbar {
   position: sticky;
   top: 0;
@@ -104,6 +107,7 @@ select { width: auto; max-width: 100%; }
   padding: 0 20px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+  box-shadow: inset 0 -4px 0 var(--role);
 }
 .brand { font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--text); display: flex; align-items: center; gap: 8px; }
 .brand-mark { width: 28px; height: 28px; flex: none; }
@@ -135,8 +139,8 @@ select { width: auto; max-width: 100%; }
   color: var(--text);
   text-decoration: none;
 }
-.sidebar a:hover, .drawer a:hover { background: #f0f0ec; }
-.sidebar a.active, .drawer a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.sidebar a:hover, .drawer a:hover { background: var(--hover, #f0f0ec); }
+.sidebar a.active, .drawer a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--role); }
 .sidebar-note { margin-top: auto; padding: 12px 10px 0; }
 .count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--danger); color: #fff; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .notif-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex: none; border: 1px solid var(--border); border-radius: 50%; color: inherit; text-decoration: none; }
