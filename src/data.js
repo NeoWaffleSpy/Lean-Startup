@@ -152,7 +152,7 @@ const consignes = [
 const conversations = [
   {
     id: 'c1', titre: 'Séances de Julien Moreau et Yassine Amrani', participants: ['spip', 'artisan'], messages: [
-      { id: 'm1', role: 'spip', auteur: AUTHORS.spip, date: '2026-12-04 10:12', texte: "Bonjour M. Lefèvre, je vous propose le jeudi 17/12 à 14h à l'atelier bois pour la prochaine séance avec Julien Moreau. Vous pouvez accepter directement depuis votre agenda." },
+      { id: 'm1', role: 'spip', auteur: AUTHORS.spip, date: '2026-12-04 10:12', texte: "Bonjour M. Lefèvre, je vous propose le jeudi 17/12 à 14h: l'atelier bois pour la prochaine séance avec Julien Moreau. Vous pouvez accepter directement depuis votre agenda." },
       { id: 'm2', role: 'artisan', auteur: AUTHORS.artisan, date: '2026-12-04 12:40', texte: 'Bonjour, je regarde mon planning de chantier et je vous confirme dans la journée.' },
       { id: 'm3', role: 'spip', auteur: AUTHORS.spip, date: '2026-12-05 09:05', texte: "Parfait. J'ai aussi proposé le mardi 15/12 pour Yassine Amrani." },
     ],
