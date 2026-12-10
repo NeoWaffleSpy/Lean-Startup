@@ -71,23 +71,22 @@ export function Messagerie({ role }) {
 }
 
 const MATRIX = [
-  ['Nom et prénom de la personne', 'Ses filleuls', 'Lecture / écriture', 'Les siens', 'Lecture'],
-  ['Adresse, téléphone, numéro d’écrou', 'Non stocké', 'Non stocké', 'Non stocké', 'Non stocké'],
-  ['Projet (motivation, métier, date de sortie)', 'Lecture', 'Lecture / écriture', 'Lecture', 'Lecture'],
-  ['Motif de condamnation, situation pénale', 'Jamais', 'Hors plateforme', 'Hors plateforme', 'Jamais'],
-  ['Carnet de progression', 'Ses filleuls', 'Lecture', 'Le sien', 'Agrégé'],
-  ['Agenda des séances', 'Les siennes', 'Lecture / écriture', 'Les siennes', '—'],
-  ['Profil et documents des artisans', 'Le sien', 'Profil seul', '—', 'Lecture / validation'],
-  ['Messagerie', 'Ses conversations', 'Ses conversations', 'Ses conversations', 'Ses conversations'],
-  ['Statistiques d’impact', '—', 'Son établissement', '—', 'Agrégées'],
-  ['Journal des accès', '—', 'Ses dossiers', 'Son dossier', 'Complet'],
+  ['Nom et prénom de la personne', 'Ses filleuls', 'Lecture / écriture', 'Les siens'],
+  ['Adresse, téléphone, numéro d’écrou', 'Non stocké', 'Non stocké', 'Non stocké'],
+  ['Projet (motivation, métier, date de sortie)', 'Lecture', 'Lecture / écriture', 'Lecture'],
+  ['Motif de condamnation, situation pénale', 'Jamais', 'Hors plateforme', 'Hors plateforme'],
+  ['Carnet de progression', 'Ses filleuls', 'Lecture', 'Le sien'],
+  ['Agenda des séances', 'Les siennes', 'Lecture / écriture', 'Les siennes'],
+  ['Profil et documents des artisans', 'Le sien', 'Lecture / validation', '—'],
+  ['Messagerie', 'Ses conversations', 'Ses conversations', 'Ses conversations'],
+  ['Statistiques d’impact', '—', 'Agrégées', '—'],
+  ['Journal des accès', '—', 'Complet', 'Son dossier'],
 ]
-const COLS = ['artisan', 'spip', 'personne', 'plateforme']
+const COLS = ['artisan', 'spip', 'personne']
 const NEVER = {
   artisan: ['Le motif de condamnation ou la situation pénale', 'Les dossiers des autres artisans'],
-  spip: ['Les documents personnels des artisans (casier, assurance)', 'Les dossiers d’autres établissements'],
+  spip: ['Le motif de condamnation ou la situation pénale (géré hors plateforme)', 'Les dossiers d’autres établissements'],
   personne: ['Les données des autres personnes', 'Les documents personnels de son parrain'],
-  plateforme: ['Le motif de condamnation', 'Le contenu détaillé des carnets (seulement des indicateurs)'],
 }
 
 export function Droits({ role }) {
@@ -134,7 +133,6 @@ export function Journal({ role }) {
   const code = state.parcours.find((p) => p.id === PERSONNE_PARCOURS).personne
   const entries = state.journal
     .filter((j) => !isPersonne || j.objet.includes(code))
-    .filter((j) => role !== 'spip' || j.role !== 'plateforme' || j.objet.includes('P-'))
     .filter((j) => filter === 'Tous' || ROLE_LABELS[j.role] === filter || (filter === 'Partenaires' && j.role === 'partenaire'))
 
   const toggle = (k, ok) => {
@@ -147,7 +145,7 @@ export function Journal({ role }) {
 
   const exportCsv = () => downloadFile('journal-acces.csv', toCsv([['Date', 'Qui', 'Rôle', 'Action', 'Objet'], ...entries.map((j) => [j.date, j.qui, ROLE_LABELS[j.role] || 'Partenaire', j.action, j.objet])]), 'text/csv;charset=utf-8')
 
-  const consentRows = Object.entries(state.consentements).map(([pid, c]) => ({ id: pid, code: state.parcours.find((p) => p.id === pid)?.personne, ...c })).filter((r) => r.personne)
+  const consentRows = Object.entries(state.consentements).map(([pid, c]) => ({ id: pid, personne: state.parcours.find((p) => p.id === pid)?.personne, ...c })).filter((r) => r.personne)
 
   return (
     <Page title={isPersonne ? 'Mes consentements' : 'Consentements et journal des accès'} subtitle={isPersonne ? 'Vous décidez de ce qui est partagé, et vous voyez qui a consulté votre dossier.' : 'Traçabilité des consultations et des partages, consentement des personnes.'}>
@@ -173,7 +171,7 @@ export function Journal({ role }) {
           ]} rows={consentRows} />
         </Card>
       )}
-      <Card title={isPersonne ? 'Qui a consulté mon dossier' : 'Journal des accès'} actions={role === 'plateforme' && <button className="btn small" onClick={exportCsv}>Exporter</button>}>
+      <Card title={isPersonne ? 'Qui a consulté mon dossier' : 'Journal des accès'} actions={role === 'spip' && <button className="btn small" onClick={exportCsv}>Exporter</button>}>
         {!isPersonne && <Chips options={['Tous', 'Organisation interne', 'Artisan', 'Équipe plateforme', 'Personne accompagnée', 'Partenaires']} value={filter} onChange={setFilter} />}
         <Table columns={[
           { label: 'Date', render: (j) => fmtStamp(j.date) },

@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { useRoute, go } from './router'
 import { useStore } from './store'
 import { APP_NAME } from './data'
 import Landing from './pages/Landing'
+import Connexion from './pages/Connexion'
 import { Mark, ROLE_COLORS } from './Logo'
 import { Agenda, Annulation, Carnet, Profil, Integration, Contrepartie, artisanBadges } from './pages/artisan'
 import { Tableau, Demandes, Annuaire, Planification, Alertes, Relais, Ateliers, spipBadges } from './pages/spip'
@@ -10,7 +11,8 @@ import { Compte, Portfolio, Livret, Tablette } from './pages/personne'
 import { BackOffice, Stats, Rapports, plateformeBadges } from './pages/plateforme'
 import { Messagerie, Droits, Journal } from './pages/socle'
 
-const item = (key, label, component, badge) => ({ key, label, component, badge })
+const item = (key, label, component, badge, group) => ({ key, label, component, badge, group })
+const ADMIN = 'Administration'
 
 export const ROLES = {
   artisan: {
@@ -39,6 +41,9 @@ export const ROLES = {
       item('ateliers', 'Ateliers', Ateliers),
       item('journal', 'Consentements et journal', Journal),
       item('droits', "Droits d'accès", Droits),
+      item('backoffice', 'Back-office', BackOffice, plateformeBadges.backoffice, ADMIN),
+      item('stats', 'Statistiques', Stats, undefined, ADMIN),
+      item('rapports', 'Rapports', Rapports, undefined, ADMIN),
     ],
   },
   personne: {
@@ -53,17 +58,15 @@ export const ROLES = {
       item('droits', "Droits d'accès", Droits),
     ],
   },
-  plateforme: {
-    label: 'Équipe plateforme', persona: 'Back-office',
-    items: [
-      item('backoffice', 'Back-office', BackOffice, plateformeBadges.backoffice),
-      item('stats', 'Statistiques', Stats),
-      item('rapports', 'Rapports', Rapports),
-      item('messagerie', 'Messagerie', Messagerie),
-      item('journal', 'Journal des accès', Journal),
-      item('droits', "Droits d'accès", Droits),
-    ],
-  },
+}
+
+function NavItems({ items, render }) {
+  return items.map((i, n) => (
+    <Fragment key={i.key}>
+      {i.group && i.group !== items[n - 1]?.group && <span className="small muted nav-title nav-group">{i.group}</span>}
+      {render(i)}
+    </Fragment>
+  ))
 }
 
 function Count({ fn }) {
@@ -103,6 +106,8 @@ export default function App() {
   const { reset } = useStore()
   const role = ROLES[roleKey]
 
+  if (roleKey === 'connexion') return <Connexion />
+
   if (!role) {
     return <Landing />
   }
@@ -119,9 +124,7 @@ export default function App() {
       <div className="shell">
         <nav className="sidebar" aria-label="Navigation">
           <span className="small muted nav-title">{role.label}</span>
-          {role.items.map((i) => (
-            <a key={i.key} href={link(i)} className={i.key === current ? 'active' : ''}>{i.label}<Count fn={i.badge} /></a>
-          ))}
+          <NavItems items={role.items} render={(i) => <a href={link(i)} className={i.key === current ? 'active' : ''}>{i.label}<Count fn={i.badge} /></a>} />
           <p className="small muted sidebar-note">Démonstrateur : données fictives enregistrées dans votre navigateur.</p>
         </nav>
         <main className="main">
@@ -138,9 +141,7 @@ export default function App() {
         <div className="drawer-backdrop" onClick={() => setDrawer(false)}>
           <nav className="drawer" onClick={(e) => e.stopPropagation()} aria-label="Toutes les rubriques">
             <div className="row between"><strong>{role.label}</strong><button className="btn small ghost" onClick={() => setDrawer(false)}>Fermer</button></div>
-            {role.items.map((i) => (
-              <a key={i.key} href={link(i)} className={i.key === current ? 'active' : ''} onClick={() => setDrawer(false)}>{i.label}<Count fn={i.badge} /></a>
-            ))}
+            <NavItems items={role.items} render={(i) => <a href={link(i)} className={i.key === current ? 'active' : ''} onClick={() => setDrawer(false)}>{i.label}<Count fn={i.badge} /></a>} />
             <a href="#/" onClick={() => setDrawer(false)}>← Accueil</a>
             <button type="button" className="btn small ghost drawer-reset" onClick={() => { if (window.confirm('Remettre la démo à zéro ?')) { reset(); setDrawer(false) } }}>Réinitialiser la démo</button>
           </nav>

@@ -17,7 +17,7 @@ export function BackOffice() {
     update((s) => {
       const a = s.artisans.find((x) => x.id === id)
       a.statut = ok ? 'validé' : 'refusé'
-      log(s, 'plateforme', ok ? 'Artisan validé' : 'Artisan refusé', a.nom)
+      log(s, 'spip', ok ? 'Artisan validé' : 'Artisan refusé', a.nom)
     })
     notify(ok ? 'Artisan validé : il apparaît dans l’annuaire' : 'Candidature refusée')
   }
@@ -34,7 +34,7 @@ export function BackOffice() {
       const l = s.litiges.find((x) => x.id === selLitige)
       l.statut = statut
       if (statut === 'Clôturé') l.resolution = resolution
-      log(s, 'plateforme', `Litige ${statut.toLowerCase()}`, l.sujet)
+      log(s, 'spip', `Litige ${statut.toLowerCase()}`, l.sujet)
     })
     setResolution('')
     notify(`Litige : ${statut.toLowerCase()}`)
@@ -85,7 +85,7 @@ export function BackOffice() {
             {
               label: 'Contrôle', render: (p) => (state.controles[p.id]
                 ? <span className="small muted">Contrôlé le {fmtDate(state.controles[p.id])}</span>
-                : <button className="btn small" onClick={() => update((s) => { s.controles[p.id] = '2026-12-08'; log(s, 'plateforme', 'Contrôle qualité', p.personne) })}>Marquer contrôlé</button>),
+                : <button className="btn small" onClick={() => update((s) => { s.controles[p.id] = '2026-12-08'; log(s, 'spip', 'Contrôle qualité', p.personne) })}>Marquer contrôlé</button>),
             },
           ]} rows={quality} />
         </Card>
@@ -197,7 +197,7 @@ export function Rapports() {
     downloadFile(`rapport-${type}-${period}.csv`, toCsv(rows), 'text/csv;charset=utf-8')
     update((s) => {
       s.exports.unshift({ id: uid(), date: nowStamp(), rapport: label, periode: d.label, format: 'CSV' })
-      log(s, 'plateforme', 'Export', `${label} (données agrégées)`)
+      log(s, 'spip', 'Export', `${label} (données agrégées)`)
     })
     notify('Rapport exporté')
   }

@@ -102,12 +102,13 @@ const scrollToId = (id) => (e) => {
 function Words({ text }) {
   const words = text.split(/(\*\*[^*]+\*\*)/).flatMap((chunk) => {
     const bold = chunk.startsWith('**')
-    return chunk.replace(/\*\*/g, '').split(' ').filter(Boolean).map((w) => [w, bold])
+    return chunk.replace(/\*\*/g, '').replace(/\n/g, ' \n ').split(' ').filter(Boolean).map((w) => [w, bold])
   })
   return (
     <span className="l-words" style={{ '--n': words.length }}>
-      {words.map(([w, bold], i) => (
-        <span key={i} className={bold ? 'w b' : 'w'} style={{ '--i': i }}>{w} </span>
+      {words.map(([w, bold], i) => (w === '\n'
+        ? <span key={i} className="l-break" aria-hidden="true" />
+        : <span key={i} className={bold ? 'w b' : 'w'} style={{ '--i': i }}>{w} </span>
       ))}
     </span>
   )
@@ -151,7 +152,7 @@ const STEPS = [
   ['demande', 'La demande', 'L’organisation interne décrit le projet de la personne avec le strict nécessaire : nom, prénom, métier visé, motivation, date de sortie. Rien d’autre.'],
   ['lien', 'La mise en relation', 'Un artisan validé par la plateforme, proche de l’établissement, accepte de devenir parrain. L’organisation interne valide le parcours.'],
   ['atelier', 'Les séances', 'L’organisation interne fixe les dates avec l’artisan. À l’atelier, on apprend en faisant ; après chaque séance, l’artisan note les progrès en quelques clics.'],
-  ['sortie', 'La sortie', 'Avec l’accord de la personne, le dossier passe au milieu ouvert ou à France Travail. Elle garde son parcours, ses attestations et son portfolio.'],
+  ['sortie', 'La sortie', 'Avec l’accord de la personne en réinsertion, le dossier passe au milieu ouvert ou à France Travail. Elle garde son parcours, ses attestations et son portfolio.'],
 ]
 
 const ACTORS = [
@@ -252,7 +253,7 @@ export default function Landing() {
           ))}
         </ul>
       </nav>
-      <a className="l-cta-top" href="#/" onClick={scrollToId('suite')}>Démonstrateur</a>
+      <a className="l-cta-top" href="#/connexion">Se connecter</a>
 
       <div className="l-float" aria-hidden="true">
         <Mark mono="currentColor" />
@@ -265,8 +266,7 @@ export default function Landing() {
             <div className="l-hero-left">
               <div className="l-hero-logo" aria-hidden="true"><Logo title="" /></div>
               <div className="l-hero-text">
-                <p className="l-hero-welcome">Bienvenue</p>
-                <p className="l-hero-lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                <p className="l-hero-welcome">Parce qu’un savoir-faire ouvre des portes que les murs referment.</p>
               </div>
             </div>
             <div className="l-hero-art"><img src={humains} alt="" /></div>
@@ -278,7 +278,7 @@ export default function Landing() {
         <section data-brake className="l-manifesto" id="manifeste" data-tone="cream" ref={manifesto}>
           <div className="l-sticky">
             <p className="l-manifesto-text">
-              <Words text={`Parce qu’un savoir-faire ouvre des portes que les murs referment, nous, ${APP_NAME}, relions des **artisans,** **l’organisation interne** et les **personnes détenues** pour transmettre un métier pendant la détention et préparer, ensemble, le jour de la sortie.`} />
+              <Words text={`**${APP_NAME}** est une plateforme qui centralise les dispositifs de **réinsertion professionnelle** des personnes détenues, sans les remplacer.\n Elle met en relation les **conseillers SPIP** avec des **artisans de métiers en tension,** prêts à **s’engager** comme mentors. Ensemble, ils orientent la personne vers les **formations** existantes, organisent des immersions et **préparent son embauche.**`} />
             </p>
           </div>
         </section>
@@ -290,7 +290,7 @@ export default function Landing() {
         <section data-brake className="l-steps" id="transmettre" data-tone="sage" ref={steps}>
           <div className="l-sticky l-steps-inner">
             <header className="l-section-head">
-              <h2 className="l-display">Transmettre</h2>
+              <h2 className="l-display">Réunir</h2>
               <p>Quatre étapes, de la première demande au premier emploi. L’artisan transmet, l’organisation interne planifie, la personne garde tout ce qu’elle a appris.</p>
             </header>
             <ol className="l-cards">
@@ -361,7 +361,7 @@ export default function Landing() {
             <p className="l-kicker" data-reveal>Convaincu·e ? Alors transmettons ensemble !</p>
             <p className="l-contact-title" data-reveal>Explorer le démonstrateur</p>
             <ul className="l-doors">
-              {[['artisan', 'Je suis artisan'], ['spip', 'Organisation interne'], ['personne', 'Je suis accompagné·e'], ['plateforme', 'Équipe plateforme']].map(([k, l], i) => (
+              {[['artisan', 'Je suis artisan'], ['spip', 'Organisation interne'], ['personne', 'Je suis accompagné·e']].map(([k, l], i) => (
                 <li key={k} data-reveal style={{ '--d': `${i * 80}ms` }}><a href={`#/${k}`}>{l}<span aria-hidden="true">→</span></a></li>
               ))}
             </ul>

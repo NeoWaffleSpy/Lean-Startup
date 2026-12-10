@@ -125,6 +125,7 @@ select { width: auto; max-width: 100%; }
   background: var(--surface);
 }
 .nav-title { padding: 0 10px 8px; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.72rem; }
+.nav-group { display: block; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
 .sidebar a, .drawer a {
   display: flex;
   align-items: center;
