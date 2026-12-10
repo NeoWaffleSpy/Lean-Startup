@@ -3,6 +3,7 @@ import './landing.css'
 import { useStore } from '../store'
 import { APP_NAME } from '../data'
 import { Logo, Mark, COLORS } from '../Logo'
+import humains from '../assets/humains.png'
 
 const clamp = (v) => Math.max(0, Math.min(1, v))
 
@@ -261,7 +262,14 @@ export default function Landing() {
         <section className="l-hero" id="top" data-tone="cream" ref={hero}>
           <h1 className="sr-only">{APP_NAME}, des artisans pour transmettre un métier en détention et préparer la sortie</h1>
           <div className="l-hero-shape">
-            <div className="l-hero-logo" aria-hidden="true"><Logo textColor="var(--cream)" title="" /></div>
+            <div className="l-hero-left">
+              <div className="l-hero-logo" aria-hidden="true"><Logo title="" /></div>
+              <div className="l-hero-text">
+                <p className="l-hero-welcome">Bienvenue</p>
+                <p className="l-hero-lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+              </div>
+            </div>
+            <div className="l-hero-art"><img src={humains} alt="" /></div>
           </div>
           <p className="l-hero-caption" data-reveal>Démonstrateur · données fictives</p>
           <a className="l-scroll-hint" href="#/" onClick={scrollToId('manifeste')}>Faites défiler <span aria-hidden="true">↓</span></a>
