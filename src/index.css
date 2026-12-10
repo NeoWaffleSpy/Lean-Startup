@@ -375,6 +375,7 @@ select { width: auto; max-width: 100%; }
   .card.collapsible .card-toggle { display: inline-flex; }
   .card.collapsible .card-head { position: relative; flex-wrap: nowrap; }
   .card.collapsible .card-toggle::after { content: ""; position: absolute; inset: -18px; }
+  .card.collapsible .card-head > :is(button, a):not(.card-toggle) { position: relative; z-index: 1; }
   .card.collapsible:not(.open) { gap: 0; }
   .card.collapsible:not(.open) .card-body { display: none; }
   .row-toggle::after { content: ""; position: absolute; inset: 0; }

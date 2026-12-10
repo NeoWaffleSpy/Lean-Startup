@@ -56,8 +56,8 @@ export function Page({ title, subtitle, actions, children }) {
   )
 }
 
-export function Card({ title, actions, children, className = '', collapsible = false }) {
-  const [open, setOpen] = useState(false)
+export function Card({ title, actions, children, className = '', collapsible = false, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen)
   const cls = collapsible ? ` collapsible${open ? ' open' : ''}` : ''
   return (
     <section className={`card ${className}${cls}`}>

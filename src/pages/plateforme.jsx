@@ -74,7 +74,7 @@ export function BackOffice() {
       )}
 
       {tab === 'qualite' && (
-        <Card title="Parcours actifs">
+        <Card title="Parcours actifs" collapsible>
           <Table columns={[
             { label: 'Parcours', render: (p) => <strong>{p.personne}</strong> },
             { label: 'Artisan', render: (p) => state.artisans.find((a) => a.id === p.artisanId)?.nom },
@@ -93,7 +93,7 @@ export function BackOffice() {
 
       {tab === 'litiges' && (
         <div className="split">
-          <Card title="Litiges" className="split-list">
+          <Card title="Litiges" className="split-list" collapsible defaultOpen>
             <div className="list">
               {state.litiges.map((l) => (
                 <button type="button" key={l.id} className={`list-item select ${selLitige === l.id ? 'active' : ''}`} onClick={() => setSelLitige(l.id)}>
@@ -155,7 +155,7 @@ export function Stats() {
           <Bars data={d.sorties.map(([l, v]) => [l, Math.round((v / sortiesTotal) * 100)])} max={100} unit=" %" />
           <p className="small muted">Sur {sortiesTotal} personnes sorties depuis plus de 6 mois et ayant accepté d'être recontactées.</p>
         </Card>
-        <Card title="Par métier">
+        <Card title="Par métier" collapsible>
           <Table columns={[
             { label: 'Métier', render: (r) => r.m },
             { label: 'Lancés', render: (r) => r.l },
@@ -217,7 +217,7 @@ export function Rapports() {
               <button className="btn" onClick={() => window.print()}>Imprimer / PDF</button>
             </div>
           </Card>
-          <Card title="Historique des exports">
+          <Card title="Historique des exports" collapsible>
             <Table columns={[
               { label: 'Date', render: (e) => fmtStamp(e.date) },
               { label: 'Rapport', key: 'rapport' },

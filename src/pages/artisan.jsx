@@ -44,7 +44,7 @@ export function Agenda() {
   return (
     <Page title="Agenda des séances" subtitle="Les dates sont fixées avec votre conseiller de l’organisation interne. Vous acceptez ou indiquez que vous n'êtes pas disponible.">
       {proposals.length > 0 && (
-        <Card title={`Propositions de l’organisation interne (${proposals.length})`} className="highlight">
+        <Card title={`Propositions de l’organisation interne (${proposals.length})`} className="highlight" collapsible defaultOpen>
           <div className="list">
             {proposals.map((x) => (
               <div className="list-item session" key={x.id}>
@@ -65,7 +65,7 @@ export function Agenda() {
         </Card>
       )}
 
-      <Card title="Prochaines séances">
+      <Card title="Prochaines séances" collapsible defaultOpen>
           {upcoming.length === 0 && <p className="empty">Aucune séance confirmée. L’organisation interne vous proposera des dates.</p>}
           <div className="list">
             {upcoming.map((x) => (
@@ -82,7 +82,7 @@ export function Agenda() {
           </div>
       </Card>
 
-      <Card title="Historique">
+      <Card title="Historique" collapsible>
         <ShowMore items={history}>{(shown) => (
         <div className="list">
           {shown.map((x) => (
@@ -258,7 +258,7 @@ export function Carnet({ params }) {
           )}
         </form>
 
-        <Card title="Compétences">
+        <Card title="Compétences" collapsible>
           <Progress value={acquired / list.length} label={`${acquired} / ${list.length} acquises`} />
           <ul className="comp-list">
             {list.map((c) => {
@@ -391,7 +391,7 @@ export function Heures() {
         <Stat label="En attente de validation" value={`${pending} h`} />
       </div>
       <div className="col2">
-        <Card title="Heures déclarées">
+        <Card title="Heures déclarées" collapsible>
           <Table columns={[
             { label: 'Date', render: (h) => fmtDate(h.date) },
             { label: 'Libellé', key: 'libelle' },
@@ -407,7 +407,7 @@ export function Heures() {
             <Field label="Libellé"><input value={form.libelle} onChange={(e) => setForm({ ...form, libelle: e.target.value })} placeholder="Ex. : séance avec Julien Moreau" /></Field>
             <button className="btn primary" type="submit">Déclarer</button>
           </form>
-          <Card title="Attestations">
+          <Card title="Attestations" collapsible>
             <ul className="doc-list">
               {state.attestations.map((t) => (
                 <li key={t.id}><span className="grow">{t.titre}</span><button className="btn small" onClick={() => download(t)}>Télécharger</button></li>

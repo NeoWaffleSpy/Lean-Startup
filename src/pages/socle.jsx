@@ -158,7 +158,7 @@ export function Journal({ role }) {
   return (
     <Page title={isPersonne ? 'Mes consentements' : 'Consentements et journal des accès'} subtitle={isPersonne ? 'Vous décidez de ce qui est partagé, et vous voyez qui a consulté votre dossier.' : 'Traçabilité des consultations et des partages, consentement des personnes.'}>
       {isPersonne ? (
-        <Card title="Mes accords">
+        <Card title="Mes accords" collapsible>
           <div className="list">
             {CONSENT_ITEMS.map(([k, l]) => {
               const c = state.consentements[PERSONNE_PARCOURS][k]
@@ -172,21 +172,21 @@ export function Journal({ role }) {
           </div>
         </Card>
       ) : (
-        <Card title="Consentements des personnes">
+        <Card title="Consentements des personnes" collapsible>
           <Table columns={[
             { label: 'Parcours', render: (r) => <strong>{r.personne}</strong> },
             ...CONSENT_ITEMS.map(([k, l]) => ({ label: l.split(' (')[0], render: (r) => <Badge tone={r[k]?.ok ? 'success' : 'neutral'}>{r[k]?.ok ? 'Oui' : 'Non'}</Badge> })),
           ]} rows={consentRows} />
         </Card>
       )}
-      <Card title={isPersonne ? 'Qui a consulté mon dossier' : 'Journal des accès'} actions={role === 'spip' && <button className="btn small" onClick={exportCsv}>Exporter</button>}>
-        {!isPersonne && <Chips options={['Tous', 'Organisation interne', 'Artisan', 'Équipe plateforme', 'Personne accompagnée', 'Partenaires']} value={filter} onChange={setFilter} />}
+      <Card title={isPersonne ? 'Qui a consulté mon dossier' : 'Journal des accès'} actions={role === 'spip' && <button className="btn small" onClick={exportCsv}>Exporter</button>} collapsible>
+        {!isPersonne && <Chips options={['Tous', 'Organisation interne', 'Artisan', 'Personne accompagnée', 'Partenaires']} value={filter} onChange={setFilter} />}
         <Table columns={[
           { label: 'Date', render: (j) => fmtStamp(j.date) },
           { label: 'Qui', render: (j) => <>{j.qui} <span className="small muted">({ROLE_LABELS[j.role] || 'Partenaire'})</span></> },
           { label: 'Action', key: 'action' },
           { label: 'Objet', key: 'objet' },
-        ]} rows={entries} empty="Aucun accès enregistré." />
+        ]} rows={entries} collapsible keep={['Action']} empty="Aucun accès enregistré." />
       </Card>
     </Page>
   )

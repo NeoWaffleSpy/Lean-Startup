@@ -47,7 +47,7 @@ export function Compte() {
         </div>
       </div>
       <div className="col2 even">
-        <Card title="Compétences validées">
+        <Card title="Compétences validées" collapsible>
           <Progress value={state.validations.length / all.length} label={`${state.validations.length} / ${all.length}`} />
           <ul className="comp-list">
             {all.map((c) => {
@@ -56,7 +56,7 @@ export function Compte() {
             })}
           </ul>
         </Card>
-        <Card title="Mes attestations">
+        <Card title="Mes attestations" collapsible>
           <ul className="doc-list">
             {state.personneAttestations.map((t) => (
               <li key={t.id}><span className="grow">{t.titre}<br /><span className="small muted">{fmtDate(t.date)}</span></span><button className="btn small" onClick={() => download(t)}>Télécharger</button></li>

@@ -125,7 +125,7 @@ export function Demandes({ params }) {
   return (
     <Page title="Demandes de mentorat" subtitle="Profil de la personne, proposition de mise en relation, validation par l’organisation interne." actions={<a className="btn primary" href="#/spip/demandes/nouvelle">Nouvelle demande de mentorat</a>}>
       <div className="split">
-        <Card title="À traiter" className="split-list">
+        <Card title="À traiter" className="split-list" collapsible defaultOpen>
           <div className="list">
             {demandes.map((d) => (
               <button type="button" key={d.id} className={`list-item select ${sel === d.id ? 'active' : ''}`} onClick={() => setSel(d.id)}>
@@ -151,7 +151,7 @@ export function Demandes({ params }) {
                 </dl>
               </Card>
               {p.stade === 'Demande' && (
-                <Card title="Artisans suggérés">
+                <Card title="Artisans suggérés" collapsible defaultOpen>
                   {suggestions.length === 0 && <p className="empty">Aucun artisan validé pour ce métier. <a href="#/spip/annuaire">Voir l'annuaire</a></p>}
                   <div className="list">
                     {suggestions.map((a) => {
@@ -304,7 +304,7 @@ export function Planification({ params }) {
           <p className="small muted">La proposition apparaît dans l'agenda de l'artisan. Vous pouvez aussi l'appeler ou lui écrire dans la messagerie.</p>
         </form>
 
-        <Card title="À contacter">
+        <Card title="À contacter" collapsible defaultOpen>
           {aContacter.length === 0 && <p className="empty">Tous les parcours actifs ont une séance prévue.</p>}
           <div className="list">
             {aContacter.map((x) => (
@@ -317,7 +317,7 @@ export function Planification({ params }) {
         </Card>
       </div>
 
-      <Card title="Suivi des propositions">
+      <Card title="Suivi des propositions" collapsible>
         <Table columns={[
           { label: 'Date', render: (x) => `${fmtDate(x.date, true)} · ${x.heure}` },
           { label: 'Parcours', render: (x) => parcoursOf(state, x.parcoursId)?.personne },
@@ -416,7 +416,7 @@ export function Relais({ params }) {
   return (
     <Page title="Passage de relais à la sortie" subtitle="Transmission du dossier au conseiller du milieu ouvert ou à France Travail, avec l'accord de la personne.">
       <div className="split">
-        <Card title="Sorties à venir" className="split-list">
+        <Card title="Sorties à venir" className="split-list" collapsible defaultOpen>
           <div className="list">
             {list.map((x) => (
               <button type="button" key={x.id} className={`list-item select ${sel === x.id ? 'active' : ''}`} onClick={() => setSel(x.id)}>
@@ -500,7 +500,7 @@ export function Ateliers() {
       </div>
 
       {tab === 'creneaux' && (
-        <Card title="Créneaux hebdomadaires">
+        <Card title="Créneaux hebdomadaires" collapsible>
           <Table columns={[
             { label: 'Jour', render: (c) => jourLabel(c.jour) },
             { label: 'Horaire', key: 'heure' },
@@ -519,7 +519,7 @@ export function Ateliers() {
 
       {tab === 'materiel' && (
         <div className="col2">
-          <Card title="Matériel">
+          <Card title="Matériel" collapsible>
             <Table columns={[
               { label: 'Outil', key: 'outil' },
               { label: 'Quantité', key: 'quantite' },
