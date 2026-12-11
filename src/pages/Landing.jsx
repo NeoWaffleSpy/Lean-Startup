@@ -274,7 +274,7 @@ export default function Landing() {
               <div className="l-hero-logo" aria-hidden="true"><Logo title="" /></div>
               <div className="l-hero-text">
                 <p className="l-hero-welcome">Bienvenue</p>
-                <p className="l-hero-lead">Parce qu’un savoir-faire ouvre des portes que les murs referment.</p>
+                <p className="l-hero-lead">Parce qu’un savoir-faire ouvre des portes, même au-delà des murs.</p>
                 <div className="l-hero-art"><img src={humains} alt="" /></div>
               </div>
             </div>
