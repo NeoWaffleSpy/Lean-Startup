@@ -1,5 +1,5 @@
 import './landing.css'
-import { Logo, Mark, ROLE_COLORS } from '../Logo'
+import { Logo, ROLE_COLORS } from '../Logo'
 import { isStandalone, InstallApp } from '../pwa.jsx'
 
 const CHOICES = [
@@ -12,7 +12,6 @@ export default function Connexion() {
   const app = isStandalone()
   return (
     <div className="landing l-login-page">
-      {!app && <a className="l-logo" href="#/" aria-label="Retour à l’accueil"><Mark /></a>}
       <main className="l-login">
         <div className="l-login-logo"><Logo /></div>
         <h1 className="l-login-title">Se connecter</h1>
@@ -31,8 +30,10 @@ export default function Connexion() {
             </li>
           ))}
         </ul>
-        {app ? <a className="l-login-back" href="#/mentions-legales">Mentions légales</a> : <a className="l-login-back" href="#/">← Retour à l’accueil</a>}
-        <InstallApp />
+        <div className="l-login-foot">
+          {app ? <a className="l-login-back" href="#/mentions-legales">Mentions légales</a> : <a className="l-login-back" href="#/">← Retour à l’accueil</a>}
+          <InstallApp />
+        </div>
       </main>
     </div>
   )

@@ -330,7 +330,15 @@
 .l-login-text span { font-size: 14px; }
 .l-login-arrow { font-size: 20px; transition: transform 0.4s var(--ease); }
 .l-login-list a:hover .l-login-arrow { transform: translateX(6px); }
-.l-login-back { margin-top: 12px; font-size: 14px; }
+.l-login-foot { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.l-login-back { font-size: 14px; }
+.l-login-foot .l-install-wrap { align-items: flex-end; text-align: right; margin-left: auto; }
+.l-login-foot > .l-install { margin-left: auto; align-self: center; }
+.l-login-foot .l-install-wrap .l-install { align-self: flex-end; }
+@media (max-width: 760px) {
+  .l-login-page { padding-top: 32px; }
+  .l-login-logo { margin-bottom: 4px; }
+}
 .l-break { display: block; height: 0.6em; }
 .l-legal { width: min(720px, 100%); }
 .l-legal section { display: flex; flex-direction: column; gap: 8px; }
