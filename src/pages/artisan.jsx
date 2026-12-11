@@ -229,7 +229,6 @@ export function Carnet({ params }) {
   return (
     <Page title="Carnet de progression" subtitle="Quelques clics après chaque séance, depuis votre téléphone.">
       <Tabs tabs={filleuls.map((f) => [f.id, f.personne])} value={pid} onChange={switchTo} />
-      <Note tone="neutral">Vous voyez le métier visé et la progression. Les informations judiciaires ne sont jamais visibles.</Note>
       <div className="col2">
         <form className="card form" onSubmit={save}>
           <h2>Observation après séance</h2>
