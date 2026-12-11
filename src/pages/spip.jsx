@@ -147,7 +147,6 @@ export function Demandes({ params }) {
                   <dt>Motivation</dt><dd>{p.motivation}</dd>
                   <dt>Sortie prévue</dt><dd>{fmtDate(p.sortie)}</dd>
                   <dt>Établissement</dt><dd>{p.etab}</dd>
-                  <dt>Situation pénale</dt><dd className="muted">Non stockée sur la plateforme</dd>
                 </dl>
               </Card>
               {p.stade === 'Demande' && (
@@ -301,7 +300,6 @@ export function Planification({ params }) {
             <select value={salleId} onChange={(e) => setForm({ ...form, salleId: e.target.value })}>{salles.map((s) => <option key={s.id} value={s.id}>{s.nom} — {s.etab}</option>)}</select>
           </Field>
           <button className="btn primary" type="submit" disabled={!p}>Proposer à l'artisan</button>
-          <p className="small muted">La proposition apparaît dans l'agenda de l'artisan. Vous pouvez aussi l'appeler ou lui écrire dans la messagerie.</p>
         </form>
 
         <Card title="À contacter" collapsible defaultOpen>
@@ -431,7 +429,6 @@ export function Relais({ params }) {
             {p.stade === 'Relais' && p.relais ? (
               <Card title={`Dossier ${p.personne} transmis`}>
                 <Note tone="success">Transmis à {p.relais.destinataire} le {fmtDate(p.relais.date)}.</Note>
-                <p className="small muted">La personne retrouve son parcours, ses compétences et ses attestations dans son compte personnel.</p>
                 <a className="btn" href="#/spip/journal">Voir le journal d'accès</a>
               </Card>
             ) : (
